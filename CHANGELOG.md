@@ -5,7 +5,9 @@ library. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1
 
 ## Unreleased
 
-Nothing has been released yet, so this describes the first version.
+## 0.1.0 - 2026-12-24
+
+The first release.
 
 ### Added
 
