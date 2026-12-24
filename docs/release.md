@@ -130,8 +130,12 @@ brew install --cask elixirfuse/tap/hiddengems
 ```
 
 The app is signed without an Apple developer account and is not notarized. macOS therefore blocks the
-first start until you allow it in System Settings > Privacy & Security, and may ask for permissions,
-such as the microphone, again after an update.
+first start until you allow it, and may ask for permissions, such as the microphone, again after an
+update:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/hiddengems.app
+```
 
 ## When something fails
 

@@ -96,9 +96,8 @@ Nothing has been released yet, so this describes the first version.
   Settings that still name it are refused with a message that lists the commands to take them out.
 - The command is now `hgem`. Builds from source before this called it `hg`, which Homebrew uses for
   Mercurial. The `HG_*` variables, the settings and the index stay as they are.
-- The index no longer keeps copies of PDFs and pictures. Copies of pictures go when this version first
-  opens an index from an earlier build, the copy of a PDF when it is indexed again. `hgem gc` then
-  returns the space.
+- The index no longer keeps copies of PDFs and pictures. An index from an earlier
+  build is refused, because this version stores it differently.
 - `hgem ingest` on a folder leaves out hidden files, `node_modules`, `__pycache__` and app packages.
 - Large files need far less memory: a long text took up to 128 times its size to index, and long
   meetings, `hgem map` and `hgem serve` no longer hold everything at once. PDFs, pictures and archives
@@ -119,5 +118,6 @@ Nothing has been released yet, so this describes the first version.
 
 ### Known limits
 
-- The app is not notarized by Apple. macOS blocks its first start until you allow it.
+- The app is not signed with an Apple developer account. macOS blocks its first start until you allow it,
+  see the [README](README.md#the-desktop-app).
 - There are no builds for Intel Macs, and the app is built only for macOS.

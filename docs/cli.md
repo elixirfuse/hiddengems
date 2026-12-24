@@ -14,6 +14,12 @@ newer, no terminal after installing, and downloads its models itself:
 brew install --cask elixirfuse/tap/hiddengems
 ```
 
+It is not signed with an Apple developer account, so macOS blocks its first start until you allow it:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/hiddengems.app
+```
+
 It shares its index, models and settings with `hgem`, so you can use both.
 
 The command takes two steps: install it, then let `hgem setup` get the models.
