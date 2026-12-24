@@ -4,7 +4,9 @@
 
 **hiddengems** is a cross-platform (macOS/Linux/Windows, macOS-first) Rust library + CLI (`hgem`) that searches, answers from and records on the user's own computer: a single offline-first process with optional API providers. A Tauri desktop app over the same library is in `src-tauri/` (Rust) and `ui/` (Svelte).
 
-For users: [docs/cli.md](docs/cli.md) documents every `hgem` command, setting and exit code, [docs/demo.md](docs/demo.md) is a tour of them, [docs/env.md](docs/env.md) every environment variable, [docs/library.md](docs/library.md) the library, `hiddengems-engine` on crates.io, [docs/pdf.md](docs/pdf.md) how PDFs are read and embedded, and [docs/benchmarks.md](docs/benchmarks.md) has model timings. Update `docs/cli.md` in the same change as a command or option, and `docs/env.md` in the same change as an `HG_*` variable. Update `docs/library.md` in the same change as the public API of `crates/hiddengems`; `cargo test` compiles its examples. Add what users will notice to `Unreleased` in [CHANGELOG.md](CHANGELOG.md). [docs/release.md](docs/release.md) is how to release.
+The documentation site, <https://elixirfuse.github.io/hiddengems/>, is `docs/` built with mdBook (`book.toml`, `theme/`). [pages.yml](.github/workflows/pages.yml) publishes it when those change on `main`. A new page needs a line in [docs/SUMMARY.md](docs/SUMMARY.md). From a page, link to files outside `docs/` with their full GitHub address, because a relative link breaks on the site.
+
+For users: [docs/cli.md](docs/cli.md) documents every `hgem` command, setting and exit code, [docs/demo.md](docs/demo.md) is a tour of them, [docs/cli-examples.md](docs/cli-examples.md) has recipes, [docs/env.md](docs/env.md) every environment variable, [docs/library.md](docs/library.md) the library, `hiddengems-engine` on crates.io, [docs/pdf.md](docs/pdf.md) how PDFs are read and embedded, and [docs/benchmarks.md](docs/benchmarks.md) has model timings. Update `docs/cli.md` in the same change as a command or option, and `docs/env.md` in the same change as an `HG_*` variable. Update `docs/library.md` in the same change as the public API of `crates/hiddengems`; `cargo test` compiles its examples, and those in [docs/library-examples.md](docs/library-examples.md) and [docs/README.md](docs/README.md), the front page of the site. Add what users will notice to `Unreleased` in [CHANGELOG.md](CHANGELOG.md). [docs/release.md](docs/release.md) is how to release.
 
 Use [schema/](schema/README.md) as the source of truth for storage and configuration formats. Project specs and planning docs live in `scratch/docs/` (gitignored, separate repo).
 - `scratch/docs/20-rust-spec.md` — hard invariants, shared contracts, config precedence, feature flags (read first).
@@ -34,7 +36,7 @@ Cargo workspace (`edition = "2024"`, `resolver = "3"`):
 | `crates/hg-cli` | `hiddengems` | Binary `hgem`: ingest, remove, ignore, search, ask, translate, reindex, config, setup, models, status, stats, gc, plus `record`, `transcribe`, `meetings`, `insights` and `speakers` (feature `audio`), `map` (feature `docmap`) and `serve` (feature `serve`, needs `protoc`). Prints what `hiddengems` returns. |
 | `ui/` | `hiddengems-ui` (npm) | Desktop interface. Read [ui/README.md](ui/README.md) before changing it |
 | `src-tauri/` | separate Cargo workspace | Desktop shell and its commands, see its `README.md` |
-| `docs/` | | User documentation: CLI guide, library guide and benchmarks |
+| `docs/`, `theme/` | | User documentation, also the source and look of the documentation site |
 | `schema/` | | SQLite snapshots, config and model manifest schemas, key-value registry |
 | `crates/hg-core/migrations/` | | Checksum-verified SQL migrations applied by `refinery` |
 | `tests/golden/` | — | Byte-exact fixtures (LF-preserved via `.gitattributes`). |
@@ -140,6 +142,13 @@ cargo test -p hiddengems-audio --features audio,asr-parakeet,asr-external,speake
 cargo clippy -p hiddengems --all-targets --features cuda -- -D warnings
 cargo test -p hiddengems-engine --features record
 cargo test -p hiddengems --features audio --test speakers_cli
+```
+
+After touching `docs/` or `theme/` (writes the ignored `book/`; needs mdBook 0.5.4):
+
+```bash
+mdbook build
+cargo test -p hiddengems-engine --doc
 ```
 
 After touching model downloads:
