@@ -2335,7 +2335,7 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 
 [[package]]
 name = "hiddengems"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2362,7 +2362,7 @@ dependencies = [
 
 [[package]]
 name = "hiddengems-audio"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "cpal",
@@ -2390,7 +2390,7 @@ dependencies = [
 
 [[package]]
 name = "hiddengems-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "calamine",
@@ -2429,7 +2429,7 @@ dependencies = [
 
 [[package]]
 name = "hiddengems-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "directories",
  "hiddengems-audio",
@@ -2450,7 +2450,7 @@ dependencies = [
 
 [[package]]
 name = "hiddengems-providers"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "block2",

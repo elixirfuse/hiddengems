@@ -15,7 +15,7 @@ members = [
 opt-level = 1
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/elixirfuse/hiddengems"
@@ -26,10 +26,10 @@ repository = "https://github.com/elixirfuse/hiddengems"
 #
 # `hiddengems` on crates.io is the command, so that `cargo install hiddengems` works. The
 # library is the package `hiddengems-engine`, and code still says `use hiddengems::`.
-hiddengems = { package = "hiddengems-engine", path = "crates/hiddengems", version = "0.1.0" }
-hiddengems-core = { path = "crates/hg-core", version = "0.1.0" }
-hiddengems-providers = { path = "crates/hg-providers", version = "0.1.0" }
-hiddengems-audio = { path = "crates/hg-audio", version = "0.1.0" }
+hiddengems = { package = "hiddengems-engine", path = "crates/hiddengems", version = "0.1.1" }
+hiddengems-core = { path = "crates/hg-core", version = "0.1.1" }
+hiddengems-providers = { path = "crates/hg-providers", version = "0.1.1" }
+hiddengems-audio = { path = "crates/hg-audio", version = "0.1.1" }
 
 anyhow = "1"
 async-trait = "0.1"

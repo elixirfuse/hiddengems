@@ -5,6 +5,18 @@ library. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-24
+
+The programs work as in 0.1.0.
+
+### Added
+
+- A [documentation site](https://elixirfuse.github.io/hiddengems/), with examples for `hgem` and the library.
+
+### Changed
+
+- The README, also on crates.io, says what runs on which engine and how to build each part.
+
 ## 0.1.0 - 2026-12-24
 
 The first release.
