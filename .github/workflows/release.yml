@@ -1,6 +1,7 @@
 # Pushing a tag such as v0.2.0 releases that version: GitHub, crates.io, Homebrew. Started by
 # hand, or by a pull request that changes how releases are made, it is a rehearsal, which builds
-# and checks everything and publishes nothing. See docs/release.md.
+# and checks everything and publishes nothing. Started by hand with a tag, it only uploads the
+# crates of that tag, for a release that was built elsewhere. See docs/release.md.
 name: Release
 
 on:
@@ -13,6 +14,11 @@ on:
       - scripts/**
       - src-tauri/tauri.release.conf.json
   workflow_dispatch:
+    inputs:
+      crates_tag:
+        description: "Only upload the crates of this tag, such as v0.2.0, to crates.io. Empty: a rehearsal"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -30,6 +36,8 @@ env:
 jobs:
   version:
     name: Version
+    # Every other job but `crates` needs this one, and is then left out as well.
+    if: ${{ !inputs.crates_tag }}
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -189,7 +197,7 @@ jobs:
   # After everything that can fail: a version on crates.io can never be replaced.
   crates:
     name: crates.io
-    if: github.event_name == 'push'
+    if: ${{ !cancelled() && (needs.github.result == 'success' || inputs.crates_tag) }}
     needs: github
     runs-on: ubuntu-24.04
     permissions:
@@ -199,6 +207,16 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
+          ref: ${{ inputs.crates_tag && format('refs/tags/{0}', inputs.crates_tag) || github.ref }}
+      - name: Check the tag
+        if: ${{ inputs.crates_tag }}
+        env:
+          TAG: ${{ inputs.crates_tag }}
+        run: |
+          scripts/release-version.sh check "${TAG#v}"
+          # Only what is already released.
+          curl --fail --location --silent --show-error --output /dev/null \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/SHA256SUMS"
       # Trusted publishing cannot create a crate, so the first release needs a token.
       - name: Look for a token
         id: token

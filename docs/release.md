@@ -113,6 +113,15 @@ where `cargo install` ignores it unless asked for that version.
 The text of the GitHub release is a list of the merged pull requests. Paste the changelog's section over
 it if that says more.
 
+## Upload only the crates
+
+When you published the files on GitHub yourself, for example because GitHub had no Mac to build on, this
+uploads the crates of that tag and does nothing else:
+
+```bash
+gh workflow run release.yml --ref main -f crates_tag=v0.2.0
+```
+
 ## Check the result
 
 ```bash
