@@ -6,7 +6,7 @@ Pushing a version tag releases that version to three places:
 |---|---|
 | [GitHub](https://github.com/elixirfuse/hiddengems/releases) | `hgem` for Apple silicon, Linux and Windows (both x86-64), the app for Apple silicon, and `SHA256SUMS` |
 | crates.io | `hiddengems` (the command), `hiddengems-engine` (the library) and its parts `hiddengems-core`, `hiddengems-providers` and `hiddengems-audio` |
-| [Homebrew tap](https://github.com/whit3rabbit/homebrew-tap) | `Formula/hiddengems.rb` (the command) and `Casks/hiddengems.rb` (the app), from [packaging/homebrew](../packaging/homebrew) |
+| [Homebrew tap](https://github.com/elixirfuse/homebrew-tap) | `Formula/hiddengems.rb` (the command) and `Casks/hiddengems.rb` (the app), from [packaging/homebrew](../packaging/homebrew) |
 
 [release.yml](../.github/workflows/release.yml) does the work. It first runs the usual CI, compiles
 each crate from its package, and builds the command and the app. If any of that fails, nothing is
@@ -20,7 +20,7 @@ Do this once.
 1. **Make the repository public.** Homebrew cannot download from a private one.
 2. **See that CI passes on `main`.** Every release runs it first.
 3. **Let the workflow write to the tap.** On GitHub, create a fine-grained token for
-   `whit3rabbit/homebrew-tap` only, with the permission Contents: read and write. Then save it here.
+   `elixirfuse/homebrew-tap` only, with the permission Contents: read and write. Then save it here.
    The command asks for the token:
 
    ```bash
@@ -116,7 +116,7 @@ it if that says more.
 ## Check the result
 
 ```bash
-brew update && brew install whit3rabbit/tap/hiddengems && hgem --version
+brew update && brew install elixirfuse/tap/hiddengems && hgem --version
 ```
 
 ```bash
@@ -126,12 +126,16 @@ cargo install hiddengems --version 0.2.0 --root /tmp/hgem-check
 Install the app too, and open it. The workflow checks its signature and never starts it:
 
 ```bash
-brew install --cask whit3rabbit/tap/hiddengems
+brew install --cask elixirfuse/tap/hiddengems
 ```
 
 The app is signed without an Apple developer account and is not notarized. macOS therefore blocks the
-first start until you allow it in System Settings > Privacy & Security, and may ask for permissions,
-such as the microphone, again after an update.
+first start until you allow it, and may ask for permissions, such as the microphone, again after an
+update:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/hiddengems.app
+```
 
 ## When something fails
 

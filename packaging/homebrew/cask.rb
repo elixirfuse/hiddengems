@@ -1,5 +1,5 @@
 # The desktop app. `render.sh` fills in the @@...@@ and the release workflow puts the result
-# into whit3rabbit/homebrew-tap as Casks/hiddengems.rb.
+# into elixirfuse/homebrew-tap as Casks/hiddengems.rb.
 cask "hiddengems" do
   version "@@VERSION@@"
   sha256 "@@SHA_DMG@@"
@@ -23,8 +23,9 @@ cask "hiddengems" do
   ]
 
   caveats <<~EOS
-    hiddengems.app is not notarized by Apple, so macOS blocks its first start. To allow it,
-    open System Settings > Privacy & Security and choose "Open Anyway", or run:
+    hiddengems.app is not signed with an Apple developer account, so macOS blocks its first
+    start. To allow it, run:
       xattr -dr com.apple.quarantine "#{appdir}/hiddengems.app"
+    or open System Settings > Privacy & Security and choose "Open Anyway".
   EOS
 end

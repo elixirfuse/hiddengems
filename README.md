@@ -17,18 +17,26 @@ This is the easiest way, on an Apple silicon Mac with macOS 13.4 or newer. It do
 when you first need them, keeps up with your folders and records meetings:
 
 ```bash
-brew install --cask whit3rabbit/tap/hiddengems
+brew install --cask elixirfuse/tap/hiddengems
 ```
 
-The app is not notarized by Apple, so macOS blocks its first start. Allow it under System Settings >
-Privacy & Security with "Open Anyway".
+The app is not signed with an Apple developer account, so macOS blocks its first start. Allow it once
+after installing:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/hiddengems.app
+```
+
+This takes off the mark that macOS puts on downloads, for this app only. macOS then skips its
+check of the app, so do this only for an app from a source you trust. Without a terminal, try to open the app, then choose
+"Open Anyway" under System Settings > Privacy & Security. If an update is blocked, do the same again.
 
 ### The command
 
 On an Apple silicon Mac with macOS 14 or newer, or on 64-bit Intel Linux:
 
 ```bash
-brew install whit3rabbit/tap/hiddengems
+brew install elixirfuse/tap/hiddengems
 hgem setup
 ```
 
