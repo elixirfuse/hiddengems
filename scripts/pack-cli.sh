@@ -28,7 +28,9 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 curl --fail --location --silent --show-error --retry 5 --output "$work/runtime" \
   "https://github.com/microsoft/onnxruntime/releases/download/v$runtime/onnxruntime-$asset"
-echo "$sha256  $work/runtime" | shasum -a 256 --check --quiet
+# Git Bash on the Windows runners has no `shasum`.
+if command -v shasum >/dev/null; then check=(shasum -a 256); else check=(sha256sum); fi
+echo "$sha256  $work/runtime" | "${check[@]}" --check --quiet
 mkdir "$work/unpacked"
 case $asset in
 *.zip) 7z x -y -o"$work/unpacked" "$work/runtime" >/dev/null ;;
