@@ -755,7 +755,7 @@ Offers the index and the search model to other programs over gRPC, at `127.0.0.1
 Ctrl-C or SIGTERM. There is no login or encryption, so it accepts only loopback addresses. Any
 program on this computer can use it, including to add and delete documents.
 
-[hiddengems.proto](../crates/hg-cli/proto/hiddengems.proto) is the contract, `hiddengems.v1`. Make a
+[hiddengems.proto](https://github.com/elixirfuse/hiddengems/blob/main/crates/hg-cli/proto/hiddengems.proto) is the contract, `hiddengems.v1`. Make a
 client from it with the gRPC tools of your language.
 
 | Method | What it does |
@@ -806,7 +806,7 @@ port = 50052
 k_max = 12
 ```
 
-[config.schema.json](../schema/config.schema.json) lists every key and default. Unknown keys
+[config.schema.json](https://github.com/elixirfuse/hiddengems/blob/main/schema/config.schema.json) lists every key and default. Unknown keys
 are errors. A project file found automatically cannot choose folders, providers or servers, or set
 `[serve]`. Trust it with `--config` or `HG_TRUST_PROJECT_CONFIG=1`.
 

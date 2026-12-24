@@ -17,7 +17,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 |---|---|---|
 | `local-llama` | Answers from a local model with llama.cpp | cmake, libclang |
 | `vulkan` | Those answers on a graphics card, on Windows and Linux. The program then starts only where a Vulkan driver is installed | Vulkan SDK |
-| `llama-modules` | With `vulkan`: starts everywhere, because llama.cpp is in libraries that you put beside your program, as [pack-cli.sh](../scripts/pack-cli.sh) does | |
+| `llama-modules` | With `vulkan`: starts everywhere, because llama.cpp is in libraries that you put beside your program, as [pack-cli.sh](https://github.com/elixirfuse/hiddengems/blob/main/scripts/pack-cli.sh) does | |
 | `ocr` | Text from scanned PDFs, with tesseract if it is installed | |
 | `keyring` | API keys from the system keychain | |
 | `local-coreml` | Search on the Neural Engine. The first setup takes about half a minute: a program that ends sooner sets `EngineOptions::short_lived` and calls `setup::prepare_core_ml` once | Apple silicon |
@@ -276,7 +276,7 @@ The library takes its settings and keys only from what you pass in:
 | Choose everything in code | `Config { .. }` and `EngineOptions { .. }` |
 | Read `hiddengems.toml` and `HG_*` like `hgem` | `Config::load()` and `EngineOptions::from_env()` |
 
-`Config` has the keys of [config.schema.json](../schema/config.schema.json). `EngineOptions`
+`Config` has the keys of [config.schema.json](https://github.com/elixirfuse/hiddengems/blob/main/schema/config.schema.json). `EngineOptions`
 has what does not belong in that file: API keys, the path of ONNX Runtime, and model files. Some
 errors name the `HG_*` variable; the field with the same purpose is in `EngineOptions`.
 

@@ -1,0 +1,21 @@
+[book]
+title = "hiddengems"
+description = "Local-first semantic search and RAG — hgem CLI and hiddengems-engine Rust library"
+authors = ["hiddengems contributors"]
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "book"
+
+[output.html]
+site-url = "/hiddengems/"
+git-repository-url = "https://github.com/elixirfuse/hiddengems"
+edit-url-template = "https://github.com/elixirfuse/hiddengems/edit/main/{path}"
+default-theme = "mocha"
+preferred-dark-theme = "mocha"
+additional-css = ["theme/catppuccin.css", "theme/custom.css"]
+no-section-label = true
+
+[output.html.search]
+enable = true

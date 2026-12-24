@@ -52,6 +52,16 @@ pub use hiddengems_core::{Error, Result};
 #[doc = include_str!("../../../docs/library.md")]
 struct Guide;
 
+/// The same for the longer examples.
+#[cfg(doctest)]
+#[doc = include_str!("../../../docs/library-examples.md")]
+struct Examples;
+
+/// The same for the front page of the documentation site.
+#[cfg(doctest)]
+#[doc = include_str!("../../../docs/README.md")]
+struct Site;
+
 /// Runs blocking work (files, SQLite, model loading) off the async threads. A panic in it
 /// continues in the caller.
 pub(crate) async fn blocking<T: Send + 'static>(

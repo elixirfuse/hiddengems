@@ -2,6 +2,8 @@
 /target
 # scripts/pack-cli.sh
 /dist
+# mdBook output
+/book
 
 # downloaded models and local index databases
 /models

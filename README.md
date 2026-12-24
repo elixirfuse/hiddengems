@@ -86,9 +86,12 @@ computer:
 
 ## More
 
+All of this is also on the [documentation site](https://elixirfuse.github.io/hiddengems/).
+
 - [A tour in ten minutes](https://github.com/elixirfuse/hiddengems/blob/main/docs/demo.md)
+- [Command examples](https://github.com/elixirfuse/hiddengems/blob/main/docs/cli-examples.md)
 - [Every command and setting](https://github.com/elixirfuse/hiddengems/blob/main/docs/cli.md)
-- [Use it from a Rust program](https://github.com/elixirfuse/hiddengems/blob/main/docs/library.md)
+- [Use it from a Rust program](https://github.com/elixirfuse/hiddengems/blob/main/docs/library.md), with [longer examples](https://github.com/elixirfuse/hiddengems/blob/main/docs/library-examples.md)
 - [How PDFs are read](https://github.com/elixirfuse/hiddengems/blob/main/docs/pdf.md)
 - [Timings](https://github.com/elixirfuse/hiddengems/blob/main/docs/benchmarks.md)
 - [What changed](https://github.com/elixirfuse/hiddengems/blob/main/CHANGELOG.md)
