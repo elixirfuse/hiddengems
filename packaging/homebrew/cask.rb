@@ -1,5 +1,5 @@
 # The desktop app. `render.sh` fills in the @@...@@ and the release workflow puts the result
-# into whit3rabbit/homebrew-tap as Casks/hiddengems.rb.
+# into elixirfuse/homebrew-tap as Casks/hiddengems.rb.
 cask "hiddengems" do
   version "@@VERSION@@"
   sha256 "@@SHA_DMG@@"

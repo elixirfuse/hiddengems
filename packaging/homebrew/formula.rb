@@ -1,5 +1,5 @@
 # The command. `render.sh` fills in the @@...@@ and the release workflow puts the result
-# into whit3rabbit/homebrew-tap as Formula/hiddengems.rb.
+# into elixirfuse/homebrew-tap as Formula/hiddengems.rb.
 class Hiddengems < Formula
   desc "Search your own files by meaning and ask questions about them, offline"
   homepage "https://github.com/elixirfuse/hiddengems"

@@ -232,7 +232,7 @@ jobs:
           done
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
-          repository: whit3rabbit/homebrew-tap
+          repository: elixirfuse/homebrew-tap
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
           path: tap
       - run: packaging/homebrew/render.sh "$VERSION" files tap

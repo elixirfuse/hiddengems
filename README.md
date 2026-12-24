@@ -17,7 +17,7 @@ This is the easiest way, on an Apple silicon Mac with macOS 13.4 or newer. It do
 when you first need them, keeps up with your folders and records meetings:
 
 ```bash
-brew install --cask whit3rabbit/tap/hiddengems
+brew install --cask elixirfuse/tap/hiddengems
 ```
 
 The app is not notarized by Apple, so macOS blocks its first start. Allow it under System Settings >
@@ -28,7 +28,7 @@ Privacy & Security with "Open Anyway".
 On an Apple silicon Mac with macOS 14 or newer, or on 64-bit Intel Linux:
 
 ```bash
-brew install whit3rabbit/tap/hiddengems
+brew install elixirfuse/tap/hiddengems
 hgem setup
 ```
 
