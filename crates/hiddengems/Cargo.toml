@@ -1,0 +1,91 @@
+[package]
+name = "hiddengems-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Local-first search and answers over your files, as a library"
+
+# The package cannot have this name: on crates.io it is the command.
+[lib]
+name = "hiddengems"
+
+[dependencies]
+hiddengems-core.workspace = true
+# All of them, chosen at runtime from the configuration (invariant 9: local-onnx is the
+# default, API providers are opt-in).
+hiddengems-providers = { workspace = true, features = [
+    "local-onnx",
+    "api-openai",
+    "api-gemini",
+    "api-ollama",
+    "mock",
+] }
+directories.workspace = true
+# Recordings, for `meetings`.
+hiddengems-audio = { workspace = true, optional = true }
+# IDX-22: patterns as in gitignore. Its walker is not used, see `folders/rules.rs`.
+ignore = "0.4"
+mime_guess = "2"
+# IDX-20. CC0-1.0.
+notify = { version = "9", optional = true }
+tokio = { workspace = true, features = ["sync"] }
+tracing.workspace = true
+walkdir = "3"
+whatlang = "0.18"
+
+# Draws scanned PDF pages. Bindings only, and the desktop app already builds them.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "CFCGTypes",
+    "CFData",
+] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "CGBitmapContext",
+    "CGColorSpace",
+    "CGContext",
+    "CGDataProvider",
+    "CGImage",
+    "CGPDFDocument",
+    "CGPDFPage",
+] }
+
+# Other systems have nothing of the kind.
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+hiddengems-core = { workspace = true, features = ["pdf-pages"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[features]
+default = []
+# IDX-14, opt-in only: `llama-cpp-2` (llama.cpp through cmake) for in-process GGUF
+# generation.
+local-llama = ["hiddengems-providers/local-llama"]
+# Answers on graphics cards from NVIDIA, AMD and Intel. Needs the Vulkan SDK to build.
+vulkan = ["local-llama", "hiddengems-providers/vulkan"]
+# llama.cpp in libraries beside the program, so that it also starts without a Vulkan driver.
+llama-modules = ["local-llama", "hiddengems-providers/llama-modules"]
+# API keys from the OS keyring when `EngineOptions` has none.
+keyring = ["hiddengems-providers/keyring"]
+# Search on the Neural Engine. Its first setup takes about half a minute in each program. One that ends
+# sooner sets `EngineOptions::short_lived` and calls `setup::prepare_core_ml` once.
+local-coreml = ["hiddengems-providers/local-coreml"]
+# Who spoke in recorded meetings, and their transcripts in the index.
+meetings = ["dep:hiddengems-audio", "hiddengems-audio/speakers"]
+# Recording them: microphone, system sound, voice detection and speech to text.
+record = [
+    "meetings",
+    "hiddengems-audio/audio",
+    "hiddengems-audio/asr-parakeet",
+    "hiddengems-audio/asr-external",
+]
+# Speech and speakers on an NVIDIA card, with a GPU build of ONNX Runtime.
+cuda = ["record", "hiddengems-audio/cuda"]
+# IDX-11: text from scanned PDFs (pdfium/tesseract load at runtime).
+ocr = ["hiddengems-core/ocr"]
+# IDX-20: notices changes in watched folders, for programs that stay open.
+watch = ["dep:notify", "tokio/time"]

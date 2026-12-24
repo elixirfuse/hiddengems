@@ -1,0 +1,340 @@
+/* Colours, spacing, corners and text styles carry the names used in the design system. */
+:root {
+  color-scheme: light;
+
+  --surface: #ffffff;
+  --ground: #f3f3f5;
+  --panel: #fbfbfc;
+  --fill: #e8e8eb;
+  --fill-strong: #dadade;
+  --line: #dedee2;
+  --border: #85858d;
+  --ink: #1d1d1f;
+  --ink-muted: #56565e;
+  --accent: #0a63d8;
+  --accent-hover: #0852b4;
+  --on-accent: #ffffff;
+  --focus: #5c5c65;
+  --record: #c02a1e;
+  --record-hover: #a32116;
+  --on-record: #ffffff;
+  --record-ink: #b3261a;
+  --mark: #f8e7a4;
+  --on-mark: #1d1d1f;
+  --shadow-panel: 0 0 0 1px #0000001f, 0 24px 64px -8px #00000047, 0 6px 16px #0000001a;
+  /* Glass: controls that float over what they act on. Never content. */
+  --backdrop: radial-gradient(120% 90% at 50% 0, #ffffff, #ececf0);
+  --glass: linear-gradient(#ffffffc7, #ffffff85);
+  --glass-edge: inset 0 1px 0 #ffffff, inset 0 0 0 1px #ffffff80, 0 0 0 1px #0000001f,
+    0 10px 28px -10px #0000003d;
+  --thumb: #ffffff;
+  --thumb-edge: 0 0 0 0.5px #0000001f, 0 2px 6px #00000024;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --control: 28px;
+  --target-min: 24px;
+  --icon: 16px;
+  --top-bar: 52px;
+  --column: 640px;
+  /* The live transcript with the notes beside it. */
+  --column-live: 960px;
+  --field: 40px;
+  /* The bottom edge of the search field on the empty page. */
+  --home: 42%;
+  --sheet-width: 400px;
+  /* The bar and the gap on both sides of it. */
+  --recording-bar: 72px;
+
+  --sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI Variable', 'Segoe UI', Cantarell,
+    'Noto Sans', sans-serif;
+  --display: 600 26px/32px var(--sans);
+  --title: 600 17px/22px var(--sans);
+  --body: 400 13px/18px var(--sans);
+  --body-strong: 600 13px/18px var(--sans);
+  --meta: 400 12px/16px var(--sans);
+  --label: 500 11px/14px var(--sans);
+  --reading: 400 15px/24px var(--sans);
+  --time: 500 12px/24px var(--sans);
+
+  font: var(--body);
+  color: var(--ink);
+  background: var(--surface);
+  accent-color: var(--accent);
+  scrollbar-color: var(--fill-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* Until theme.svelte.ts has run, the window is the system's own blank page. */
+:root:not([data-theme]) {
+  color-scheme: light dark;
+  background: Canvas;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface: #1c1c1e;
+  --ground: #262628;
+  --panel: #2b2b2e;
+  --fill: #3a3a3e;
+  --fill-strong: #48484d;
+  --line: #3d3d42;
+  --border: #85858e;
+  --ink: #f2f2f4;
+  --ink-muted: #babac2;
+  --accent: #1a6fe6;
+  --accent-hover: #155cc0;
+  --on-accent: #ffffff;
+  --focus: #b4b4bd;
+  --record: #cf3427;
+  --record-hover: #b82b1f;
+  --on-record: #ffffff;
+  --record-ink: #ff8f82;
+  --mark: #5e5020;
+  --on-mark: #fff8df;
+  --shadow-panel: 0 0 0 1px #ffffff24, 0 24px 64px -8px #000000b3, 0 6px 16px #00000066;
+  --backdrop: radial-gradient(120% 90% at 50% 0, #2a2a2e, #161618);
+  --glass: linear-gradient(#ffffff29, #ffffff12);
+  --glass-edge: inset 0 1px 0 #ffffff47, inset 0 0 0 1px #ffffff1a, 0 0 0 1px #00000073,
+    0 10px 28px -10px #000000b3;
+  --thumb: #ffffff2e;
+  --thumb-edge: inset 0 1px 0 #ffffff38, 0 2px 6px #00000040;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  /* It is an app window: text is selectable where there is something to copy. */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font: var(--body-strong);
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: default;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--fill-strong);
+  color: var(--ink);
+}
+
+/* Words that match a search or support an answer, and nothing else. */
+mark {
+  margin: 0 -1px;
+  padding: 1px;
+  border-radius: var(--radius-sm);
+  background: var(--mark);
+  color: var(--on-mark);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* For screen readers only. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.readable {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: auto;
+}
+
+.glass {
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8);
+  backdrop-filter: blur(18px) saturate(1.8);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass: var(--surface);
+    --glass-edge: 0 0 0 1px var(--border);
+    --thumb: var(--fill);
+    --thumb-edge: 0 0 0 1px var(--border);
+  }
+
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: var(--control);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  font: var(--body-strong);
+  white-space: nowrap;
+  background: var(--fill);
+  color: var(--ink);
+  transition: background-color 120ms;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--fill-strong);
+}
+
+/* The one action that moves a view forward. */
+.button.main {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.main:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* Red means a recording is running. Only Stop and save uses it. */
+.button.stop {
+  background: var(--record);
+  color: var(--on-record);
+}
+
+.button.stop:hover:not(:disabled) {
+  background: var(--record-hover);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--radius-full);
+  color: var(--ink-muted);
+}
+
+.icon-button:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+.link {
+  min-height: var(--target-min);
+  font: var(--body-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+progress {
+  appearance: none;
+  display: block;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--fill-strong);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--fill-strong);
+}
+
+progress::-webkit-progress-value {
+  background: var(--ink);
+  transition: width 200ms linear;
+}
+
+/* A source's number. The clickable area is larger than the box. */
+.number {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  font: var(--label);
+  font-variant-numeric: tabular-nums;
+  background: var(--fill);
+  color: var(--ink);
+}
+
+button.number::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
+button.number:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

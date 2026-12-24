@@ -1,0 +1,31 @@
+ English.
+
+Numbers and names are a different matter. An invoice number such as `RE-2024-0187` means nothing to a search model. That is why hiddengems also looks for the exact words of your question, and joins both lists into one.
+
+### Three searches to try
+
+- *When does the contract with the gardener end?* The date is somewhere in a long letter, and the letter may call it a "notice period".
+- *Müller 4711* The name and the number have to match exactly.
+- *the photo with the red bicycle* This needs the model for pictures.
+
+## Meetings
+
+The app can record a meeting. It hears the microphone and, on newer versions of macOS, also what the computer plays, which is how the other side of a call gets into the transcript. The speech becomes text on your computer. Afterwards you can give the speakers their names, and the transcript can be searched like any other document.
+
+Ask the others before you record them. In many countries you have to.
+
+## Privacy
+
+Everything runs on your computer, unless you choose otherwise. No account is needed, and nothing is sent while you add files or search. The models are downloaded once, after hiddengems has asked you.
+
+You can use a server for the search model or the answer model instead. Then the text of your files or your question, with the passages that match it, is sent to that server. Add `--offline` to a command if you want to be sure that this cannot happen.
+
+## Questions
+
+**Does it need a fast computer?** No, but it helps. Adding many files takes the most time. A single search takes well under a second on a laptop.
+
+**How large does the index get?** It holds the text of your files and about three kilobytes of numbers for each passage. Pictures and PDFs are not copied into it.
+
+**How do I remove a file from the index?** Use `hgem remove` with its path, or remove it in the library of the app. The file itself stays where it is.
+
+**Why did it not find my document?** Look at `hgem status` first. The document may be on the list of ignored files, or it may be a scan

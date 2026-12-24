@@ -1,0 +1,62 @@
+# About hiddengems
+
+hiddengems finds things in your own files. You ask in your own words, and it shows you the passage that fits, with the document it comes from. If a model for answers is installed, it also writes a short answer and says which documents that answer rests on.
+
+There are two ways to use it. The command is called `hgem` and runs on macOS, Linux and Windows. The desktop app runs on macOS. Both read the same index, so a folder that you add in one of them can be searched in the other.
+
+## What happens to a file
+
+1. **Read.** The text is taken out of the file. Your files are only read: hiddengems never changes, moves or copies them.
+2. **Cut.** Long text is cut into passages of up to 480 tokens. A token is a word or a piece of a word.
+3. **Measure.** A search model turns every passage into 768 numbers. Passages with a similar meaning get similar numbers, whatever words they use.
+4. **Store.** The passage and its numbers go into one SQLite file on your computer.
+
+When a file has not changed since the last time, all four steps are skipped. When it has changed, its old passages are replaced in one go, so a search never sees half of a document.
+
+## What it can read
+
+| Kind | Endings |
+|---|---|
+| Text | txt, md, rst, adoc, tex, json, html, xml |
+| Office | docx, pptx, xlsx, odt, odp, ods, rtf |
+| Books and mail | epub, eml, ics |
+| Tables and subtitles | csv, tsv, srt, vtt |
+| Pages and pictures | pdf, png, jpg, svg |
+
+A scanned page has no text of its own. It can still be found by what it shows, if you install the model for pictures.
+
+## How a search works
+
+Your question is measured in the same way as the passages. Then the numbers are compared, and the closest passages win. This finds the word "rent" when you ask what the flat costs, and it finds a German letter when you ask in English.
+
+Numbers and names are a different matter. An invoice number such as `RE-2024-0187` means nothing to a search model. That is why hiddengems also looks for the exact words of your question, and joins both lists into one.
+
+### Three searches to try
+
+- *When does the contract with the gardener end?* The date is somewhere in a long letter, and the letter may call it a "notice period".
+- *Müller 4711* The name and the number have to match exactly.
+- *the photo with the red bicycle* This needs the model for pictures.
+
+## Meetings
+
+The app can record a meeting. It hears the microphone and, on newer versions of macOS, also what the computer plays, which is how the other side of a call gets into the transcript. The speech becomes text on your computer. Afterwards you can give the speakers their names, and the transcript can be searched like any other document.
+
+Ask the others before you record them. In many countries you have to.
+
+## Privacy
+
+Everything runs on your computer, unless you choose otherwise. No account is needed, and nothing is sent while you add files or search. The models are downloaded once, after hiddengems has asked you.
+
+You can use a server for the search model or the answer model instead. Then the text of your files or your question, with the passages that match it, is sent to that server. Add `--offline` to a command if you want to be sure that this cannot happen.
+
+## Questions
+
+**Does it need a fast computer?** No, but it helps. Adding many files takes the most time. A single search takes well under a second on a laptop.
+
+**How large does the index get?** It holds the text of your files and about three kilobytes of numbers for each passage. Pictures and PDFs are not copied into it.
+
+**How do I remove a file from the index?** Use `hgem remove` with its path, or remove it in the library of the app. The file itself stays where it is.
+
+**Why did it not find my document?** Look at `hgem status` first. The document may be on the list of ignored files, or it may be a scan without text. If it is there, ask for a word that you know is in it.
+
+**Can an answer be wrong?** Yes. A model can misread a passage. Every answer names its sources, so open the passage before you rely on it.

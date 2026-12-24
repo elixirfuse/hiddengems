@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hiddengems.toml",
+  "description": "One configuration layer. Omitted settings inherit from lower layers. Config::validate checks relationships between settings.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "nonBlank": { "type": "string", "pattern": "\\S" },
+    "positiveU32": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "milliseconds": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
+    "chain": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonBlank" }
+    }
+  },
+  "properties": {
+    "data_dir": {
+      "$ref": "#/$defs/nonBlank",
+      "description": "Defaults to the platform data directory for hiddengems."
+    },
+    "db_path": {
+      "$ref": "#/$defs/nonBlank",
+      "description": "Defaults to hiddengems.db inside data_dir."
+    },
+    "models_dir": {
+      "$ref": "#/$defs/nonBlank",
+      "description": "Defaults to the models subdirectory of data_dir."
+    },
+    "dimensions": { "$ref": "#/$defs/positiveU32", "default": 768 },
+    "embedding_provider": { "$ref": "#/$defs/nonBlank", "default": "local-onnx" },
+    "generation_provider": { "$ref": "#/$defs/nonBlank", "default": "local-llama" },
+    "offline": { "type": "boolean", "default": false },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "top_k": { "$ref": "#/$defs/positiveU32", "default": 5 },
+        "min_similarity": { "type": "number", "minimum": -1, "maximum": 1, "default": 0.0 }
+      }
+    },
+    "chunking": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_tokens_per_chunk": { "$ref": "#/$defs/positiveU32", "default": 480 },
+        "chunk_overlap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967294,
+          "default": 5,
+          "description": "Must be smaller than max_tokens_per_chunk."
+        }
+      }
+    },
+    "indexing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "batches_before_cooldown": { "$ref": "#/$defs/positiveU32", "default": 4 },
+        "cooldown_ms": { "$ref": "#/$defs/milliseconds", "default": 2500 },
+        "vision_tokens_per_image": {
+          "$ref": "#/$defs/positiveU32",
+          "default": 768,
+          "description": "Requested per-image vision-token budget for image embedding (IDX-9). Clamped down to the configured embedding provider's encoder capacity; unused while no vision-capable provider is configured."
+        },
+        "pdf_render_dpi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600,
+          "default": 150,
+          "description": "DPI the visual-PDF render path (IDX-11) draws text-less pages at, bounded to 600 like Config::validate (indexing.pdf_render_dpi). Unused unless something can read the pages: the model embeddinggemma-2-vision, or tesseract with the ocr feature."
+        },
+        "ocr_language": {
+          "$ref": "#/$defs/nonBlank",
+          "default": "eng",
+          "description": "The tesseract language model (-l) the visual-PDF OCR fallback loads (IDX-11). Must contain a non-whitespace character, like Config::validate. Unused unless the ocr feature is compiled and a tesseract binary is available at runtime."
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The 3D document map (IDX-16, feature docmap). Read regardless of build features; only takes effect under hgem built with the docmap feature.",
+      "properties": {
+        "edge_min_similarity": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "default": 0.5,
+          "description": "Cosine floor for links between documents on the map."
+        },
+        "k_min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295,
+          "default": 2,
+          "description": "Smallest cluster count the seeded k-means may produce."
+        },
+        "k_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295,
+          "default": 8,
+          "description": "Largest cluster count; must be at least k_min. The selection picks the k in [k_min, k_max] with the best mean silhouette score (ties to the smaller k)."
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615,
+          "default": 0,
+          "description": "Seed for the deterministic k-means initialization (splitmix64). Equal seeds reproduce the same clusters bit for bit; the PCA projection itself is seed-free."
+        }
+      }
+    },
+    "serve": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The `hgem serve` gRPC surface (IDX-19, feature serve): the contract hiddengems.v1 over the in-process pipeline. Read regardless of build features; only takes effect under hgem built with the serve feature. The gRPC surface is plaintext, so binds are loopback-only by validation (local-first invariant 11).",
+      "properties": {
+        "bind": {
+          "$ref": "#/$defs/nonBlank",
+          "default": "127.0.0.1",
+          "description": "TCP bind address; must be a loopback IP (Config::validate refuses anything else — use serve.uds_path for local inter-process serving)."
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 50051,
+          "description": "TCP port to listen on, 0 for any free port; unused when serve.uds_path is set."
+        },
+        "uds_path": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "When set (non-empty), serve on this Unix domain socket INSTEAD of TCP. A socket nobody listens on is replaced at serve time, any other existing file or a live socket is an error; the parent directory is created if needed."
+        }
+      }
+    },
+    "providers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chain": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "embedding": {
+              "$ref": "#/$defs/chain",
+              "default": ["local-onnx", "ollama", "openai", "gemini"]
+            },
+            "generation": {
+              "$ref": "#/$defs/chain",
+              "default": ["local-llama", "openai", "gemini"]
+            },
+            "backoff": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "base_ms": { "$ref": "#/$defs/milliseconds", "default": 500 },
+                "multiplier": { "type": "number", "minimum": 1, "default": 2.0 },
+                "cap_ms": {
+                  "$ref": "#/$defs/milliseconds",
+                  "default": 30000,
+                  "description": "Must be at least base_ms."
+                },
+                "max_attempts": { "$ref": "#/$defs/positiveU32", "default": 5 }
+              }
+            },
+            "circuit_breaker": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "failure_threshold": { "$ref": "#/$defs/positiveU32", "default": 3 },
+                "cooldown_ms": { "$ref": "#/$defs/milliseconds", "default": 60000 }
+              }
+            }
+          }
+        },
+        "local_llama": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Local GGUF generation (IDX-14). Used when local-llama is named; requires hgem built with the local-llama feature.",
+          "properties": {
+            "tier": {
+              "type": "string",
+              "enum": ["auto", "12b", "4b", "1b"],
+              "default": "auto",
+              "description": "auto picks the largest tier whose GGUF exists in the models dir; the RAM preflight may step down further."
+            },
+            "model_path": {
+              "$ref": "#/$defs/nonBlank",
+              "description": "Explicit GGUF path override; wins over tier resolution."
+            },
+            "context_tokens": { "$ref": "#/$defs/positiveU32", "default": 4096 },
+            "n_gpu_layers": {
+              "type": "integer",
+              "minimum": -1,
+              "default": -1,
+              "description": "GPU layers to offload; negative means as many as fit into the memory of the card. Ignored on CPU-only builds."
+            }
+          }
+        },
+        "external_embedding": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Used when embedding_provider is external: the server that embeds files and questions. Must be set with --config, the user file or a trusted project file. The API key never belongs here.",
+          "properties": {
+            "base_url": {
+              "type": "string",
+              "pattern": "^\\s*[Hh][Tt][Tt][Pp][Ss]?://[^?#@]+$",
+              "description": "Address of an OpenAI-compatible server, normally ending in /v1. A bare host gets /v1; any other path is kept. No credentials, query or fragment."
+            },
+            "model": { "$ref": "#/$defs/nonBlank", "description": "The name the server knows the model by." },
+            "dimensions": {
+              "$ref": "#/$defs/positiveU32",
+              "description": "Length of the model's vectors. Omitted, one short request per run asks the server."
+            }
+          }
+        },
+        "external_answers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Used when generation_provider is external: the server that writes answers, with the chat completions API. It receives questions and the passages that match them. Must be set with --config, the user file or a trusted project file. The API key never belongs here.",
+          "properties": {
+            "base_url": {
+              "type": "string",
+              "pattern": "^\\s*[Hh][Tt][Tt][Pp][Ss]?://[^?#@]+$",
+              "description": "Address of an OpenAI-compatible server, normally ending in /v1. A bare host gets /v1; any other path is kept. No credentials, query or fragment."
+            },
+            "model": { "$ref": "#/$defs/nonBlank", "description": "The name the server knows the model by." }
+          }
+        },
+        "external_speech": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Used when audio.asr.provider is external: the server that transcribes recordings. Must be set with --config, the user file or a trusted project file. The API key never belongs here.",
+          "properties": {
+            "base_url": {
+              "type": "string",
+              "pattern": "^\\s*[Hh][Tt][Tt][Pp][Ss]?://[^?#@]+$",
+              "description": "Address of an OpenAI-compatible server, normally ending in /v1. A bare host gets /v1; any other path is kept. No credentials, query or fragment."
+            },
+            "model": { "$ref": "#/$defs/nonBlank", "description": "The name the server knows the model by." }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Audio track (track 22): capture device preference, VAD segmenter, ASR selection. Read regardless of build features; takes effect when hgem is built with the audio feature.",
+      "properties": {
+        "device": {
+          "type": "string",
+          "default": "",
+          "description": "Preferred input device, matched as a case-insensitive substring of the device name; empty selects the OS default input device."
+        },
+        "speakers": {
+          "enum": ["", "meeting", "remember", "off"],
+          "default": "",
+          "description": "Who spoke: meeting tells voices apart within a meeting, remember also stores a fingerprint of each voice to recognize it in the next meeting, off does neither. Empty means not asked yet and works like meeting. A project file found automatically cannot set it."
+        },
+        "vad": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start_threshold": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "default": 0.5,
+              "description": "Speech probability at or above which a segment opens."
+            },
+            "end_threshold": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "default": 0.35,
+              "description": "Probability below which audio counts as silence while a segment is open; must not exceed start_threshold (hysteresis)."
+            },
+            "prefill_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 200,
+              "description": "Audio kept before a detected onset. Must be below max_segment_ms."
+            },
+            "silence_close_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 800,
+              "description": "Continuous silence that closes an open segment."
+            },
+            "max_segment_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 30000,
+              "description": "Segment length that force-closes mid-speech; ASR-side splitting re-joins pieces."
+            }
+          }
+        },
+        "asr": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "$ref": "#/$defs/nonBlank",
+              "default": "parakeet",
+              "description": "Backend: parakeet (local; whisper where only that is installed, or for a language Parakeet does not know), whisper (local whisper.cpp), external (the server in providers.external_speech) or litertlm (P6 stub). A project file found automatically cannot set it."
+            },
+            "model": {
+              "type": "string",
+              "default": "",
+              "description": "Model selector for the backend's models-dir discovery (whisper GGML tag); empty means use what discovery finds."
+            },
+            "language": {
+              "type": "string",
+              "default": "",
+              "description": "Language hint (BCP-47); empty means auto-detect."
+            },
+            "interim": {
+              "type": "boolean",
+              "default": false,
+              "description": "Emit interim partials while a segment is still open (enable_interim_results)."
+            }
+          }
+        }
+      }
+    }
+  }
+}

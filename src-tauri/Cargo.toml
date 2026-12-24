@@ -1,0 +1,61 @@
+# The desktop app is its own workspace on purpose: `cargo test --workspace` at the
+# repository root must keep working on machines without a webview toolchain (the Linux CI
+# leg has no webkit2gtk), and Tauri's dependency tree stays out of the root Cargo.lock.
+[workspace]
+
+[package]
+name = "hiddengems-app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "hiddengems desktop app"
+
+[lib]
+name = "hiddengems_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hiddengems"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+hiddengems-core = { path = "../crates/hg-core" }
+hiddengems-audio = { path = "../crates/hg-audio", features = [
+    "audio",
+    "asr-external",
+    "asr-parakeet",
+] }
+# Adding files, search and answers: the same library `hgem` uses.
+hiddengems = { package = "hiddengems-engine", path = "../crates/hiddengems", features = [
+    "local-coreml",
+    "keyring",
+    "record",
+    "watch",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "rt", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# The menu bar item. On Linux it would need a library that not every desktop has, and it does not
+# report clicks there.
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros"] }
+
+[features]
+default = ["local-llama", "whisper"]
+# In-process answers from a local GGUF model (builds llama.cpp through cmake).
+local-llama = ["hiddengems/local-llama"]
+# On-device transcription (builds whisper.cpp through cmake).
+whisper = ["hiddengems-audio/asr-whisper"]

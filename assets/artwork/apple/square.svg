@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1280 1280">
+  <title>Hidden Gems</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#10054d"/><stop offset=".38" stop-color="#120351"/><stop offset="1" stop-color="#290b84"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#7394fb"/><stop offset=".8" stop-color="#435afb"/><stop offset="1" stop-color="#4059fb"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="1" y2=".5">
+      <stop stop-color="#ecfbff"/><stop offset="1" stop-color="#dffcf9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="1280" fill="url(#night)"/>
+  <g id="symbol" transform="translate(640 640) scale(1.1) translate(-626 -633)">
+    <g id="folder" fill="url(#blue)">
+      <path d="M234 559V357C234 319 268 288 307 288H486C542 288 540 365 592 365H786Q822 365 835 404L428 405C412 405 407 412 390 429L288 549Q252 546 234 559Z"/>
+      <path d="M214 614C214 588 231 569 255 569Q287 569 310 593L626 910L941 594Q966 568 996 568C1020 568 1037 587 1037 612V903C1037 948 1002 983 957 983H294C249 983 214 948 214 903Z"/>
+    </g>
+    <g id="gem">
+      <path fill="#54f8d0" d="M309 549L425 429H831L946 549L627 880Z"/>
+      <path fill="#3bf9ed" d="M831 429L946 549H738Z"/>
+      <path fill="url(#ice)" d="M425 429H831L738 549H517Z"/>
+      <path fill="#00bdc1" d="M309 549H517L627 880Z"/>
+      <path fill="#008187" d="M738 549H946L627 880Z"/>
+    </g>
+    <path id="sparkle" fill="#fff" d="M901 300Q908 348 955 359Q906 368 898 426Q892 368 844 359Q891 349 901 300Z"/>
+  </g>
+</svg>

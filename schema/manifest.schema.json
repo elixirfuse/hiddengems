@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hiddengems models/manifest.json",
+  "description": "ModelManifest accepts unknown fields and versions. The current writer records version 1.",
+  "type": "object",
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 0, "maximum": 4294967295, "default": 1 },
+    "files": {
+      "type": "object",
+      "description": "The writer uses <repo>/<remote_path> as each key.",
+      "default": {},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["repo", "remote_path", "size"],
+        "properties": {
+          "repo": { "type": "string" },
+          "remote_path": { "type": "string" },
+          "size": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615, "description": "Expected bytes." },
+          "references": { "type": "array", "items": { "type": "string" }, "default": [] }
+        }
+      }
+    },
+    "models": {
+      "type": "object",
+      "description": "IDX-17: one record per model set, keyed by the model id (the directory slug under the models dir). Readers default it to empty, so pre-IDX-17 manifests load unchanged.",
+      "default": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "revision": { "type": "string", "default": "", "description": "The ref the files were resolved from: the main repo's commit for pinned catalog sets, \"main\" for sets downloaded before pinning (ENG-1)." },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": [],
+            "description": "The files-map keys (<repo>/<remote_path>) this model set owns."
+          },
+          "references": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": [],
+            "description": "Holder names; the refcount is this list's length. `hgem ingest`/`hgem ask` register \"index\"/\"generate\" at provider-build time; `hgem models remove` refuses while non-empty unless --force, and `hgem models gc` collects models with an empty list."
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": 1,
+      "files": {
+        "google/embeddinggemma-2/tokenizer.model": {
+          "repo": "google/embeddinggemma-2",
+          "remote_path": "tokenizer.model",
+          "size": 4689013,
+          "references": []
+        }
+      },
+      "models": {
+        "embeddinggemma-2-onnx": {
+          "revision": "daa72c51243991dfcaf9f9137d2c573d8f7790c0",
+          "files": ["google/embeddinggemma-2/tokenizer.model"],
+          "references": ["index"]
+        }
+      }
+    }
+  ]
+}

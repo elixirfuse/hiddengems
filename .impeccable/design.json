@@ -1,0 +1,794 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T23:38:21Z",
+  "title": "Design System: hiddengems",
+  "extensions": {
+    "colorMeta": {
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f3f3f5",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(26% 0.002 286)",
+          "oklch(38% 0.003 286)",
+          "oklch(49% 0.003 286)",
+          "oklch(61% 0.003 286)",
+          "oklch(72% 0.003 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.000 286)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#fbfbfc",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(26% 0.001 286)",
+          "oklch(38% 0.001 286)",
+          "oklch(49% 0.001 286)",
+          "oklch(61% 0.001 286)",
+          "oklch(72% 0.001 286)",
+          "oklch(84% 0.001 286)",
+          "oklch(95% 0.000 286)"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "#e8e8eb",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(49% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(72% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "fill-strong": {
+        "role": "neutral",
+        "displayName": "Fill Strong",
+        "canonical": "#dadade",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(49% 0.005 286)",
+          "oklch(61% 0.005 286)",
+          "oklch(72% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#dedee2",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(49% 0.005 286)",
+          "oklch(61% 0.005 286)",
+          "oklch(72% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#85858d",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(26% 0.008 286)",
+          "oklch(38% 0.012 286)",
+          "oklch(49% 0.012 286)",
+          "oklch(61% 0.012 286)",
+          "oklch(72% 0.012 286)",
+          "oklch(84% 0.007 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(49% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(72% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#56565e",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(26% 0.009 286)",
+          "oklch(38% 0.013 286)",
+          "oklch(49% 0.013 286)",
+          "oklch(61% 0.013 286)",
+          "oklch(72% 0.013 286)",
+          "oklch(84% 0.007 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#0a63d8",
+        "tonalRamp": [
+          "oklch(15% 0.077 259)",
+          "oklch(26% 0.133 259)",
+          "oklch(38% 0.195 259)",
+          "oklch(49% 0.195 259)",
+          "oklch(61% 0.195 259)",
+          "oklch(72% 0.195 259)",
+          "oklch(84% 0.111 259)",
+          "oklch(95% 0.035 259)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Action Blue Hover",
+        "canonical": "#0852b4",
+        "tonalRamp": [
+          "oklch(15% 0.067 259)",
+          "oklch(26% 0.116 259)",
+          "oklch(38% 0.169 259)",
+          "oklch(49% 0.169 259)",
+          "oklch(61% 0.169 259)",
+          "oklch(72% 0.169 259)",
+          "oklch(84% 0.097 259)",
+          "oklch(95% 0.030 259)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "canonical": "#5c5c65",
+        "tonalRamp": [
+          "oklch(15% 0.006 286)",
+          "oklch(26% 0.010 286)",
+          "oklch(38% 0.014 286)",
+          "oklch(49% 0.014 286)",
+          "oklch(61% 0.014 286)",
+          "oklch(72% 0.014 286)",
+          "oklch(84% 0.008 286)",
+          "oklch(95% 0.003 286)"
+        ]
+      },
+      "record": {
+        "role": "secondary",
+        "displayName": "Recording Red",
+        "canonical": "#c02a1e",
+        "tonalRamp": [
+          "oklch(15% 0.074 29)",
+          "oklch(26% 0.129 29)",
+          "oklch(38% 0.188 29)",
+          "oklch(49% 0.188 29)",
+          "oklch(61% 0.188 29)",
+          "oklch(72% 0.188 29)",
+          "oklch(84% 0.107 29)",
+          "oklch(95% 0.034 29)"
+        ]
+      },
+      "record-hover": {
+        "role": "secondary",
+        "displayName": "Recording Red Hover",
+        "canonical": "#a32116",
+        "tonalRamp": [
+          "oklch(15% 0.066 30)",
+          "oklch(26% 0.115 30)",
+          "oklch(38% 0.167 30)",
+          "oklch(49% 0.167 30)",
+          "oklch(61% 0.167 30)",
+          "oklch(72% 0.167 30)",
+          "oklch(84% 0.096 30)",
+          "oklch(95% 0.030 30)"
+        ]
+      },
+      "on-record": {
+        "role": "secondary",
+        "displayName": "On Record",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "record-ink": {
+        "role": "secondary",
+        "displayName": "Recording Ink",
+        "canonical": "#b3261a",
+        "tonalRamp": [
+          "oklch(15% 0.071 30)",
+          "oklch(26% 0.122 30)",
+          "oklch(38% 0.179 30)",
+          "oklch(49% 0.179 30)",
+          "oklch(61% 0.179 30)",
+          "oklch(72% 0.179 30)",
+          "oklch(84% 0.102 30)",
+          "oklch(95% 0.032 30)"
+        ]
+      },
+      "mark": {
+        "role": "tertiary",
+        "displayName": "Match Yellow",
+        "canonical": "#f8e7a4",
+        "tonalRamp": [
+          "oklch(15% 0.034 96)",
+          "oklch(26% 0.059 96)",
+          "oklch(38% 0.087 96)",
+          "oklch(49% 0.087 96)",
+          "oklch(61% 0.087 96)",
+          "oklch(72% 0.087 96)",
+          "oklch(84% 0.050 96)",
+          "oklch(95% 0.016 96)"
+        ]
+      },
+      "on-mark": {
+        "role": "tertiary",
+        "displayName": "On Mark",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(49% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(72% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "#1c1c1e",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(49% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(72% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Ground (dark)",
+        "canonical": "#262628",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(26% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(49% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(72% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel (dark)",
+        "canonical": "#2b2b2e",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(26% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(49% 0.005 286)",
+          "oklch(61% 0.005 286)",
+          "oklch(72% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "fill-dark": {
+        "role": "neutral",
+        "displayName": "Fill (dark)",
+        "canonical": "#3a3a3e",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(26% 0.005 286)",
+          "oklch(38% 0.007 286)",
+          "oklch(49% 0.007 286)",
+          "oklch(61% 0.007 286)",
+          "oklch(72% 0.007 286)",
+          "oklch(84% 0.004 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "fill-strong-dark": {
+        "role": "neutral",
+        "displayName": "Fill Strong (dark)",
+        "canonical": "#48484d",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(26% 0.006 286)",
+          "oklch(38% 0.008 286)",
+          "oklch(49% 0.008 286)",
+          "oklch(61% 0.008 286)",
+          "oklch(72% 0.008 286)",
+          "oklch(84% 0.005 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line (dark)",
+        "canonical": "#3d3d42",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(26% 0.006 286)",
+          "oklch(38% 0.009 286)",
+          "oklch(49% 0.009 286)",
+          "oklch(61% 0.009 286)",
+          "oklch(72% 0.009 286)",
+          "oklch(84% 0.005 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Border (dark)",
+        "canonical": "#85858e",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(26% 0.009 286)",
+          "oklch(38% 0.013 286)",
+          "oklch(49% 0.013 286)",
+          "oklch(61% 0.013 286)",
+          "oklch(72% 0.013 286)",
+          "oklch(84% 0.008 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#f2f2f4",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(26% 0.002 286)",
+          "oklch(38% 0.003 286)",
+          "oklch(49% 0.003 286)",
+          "oklch(61% 0.003 286)",
+          "oklch(72% 0.003 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.000 286)"
+        ]
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Ink Muted (dark)",
+        "canonical": "#babac2",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(26% 0.008 286)",
+          "oklch(38% 0.011 286)",
+          "oklch(49% 0.011 286)",
+          "oklch(61% 0.011 286)",
+          "oklch(72% 0.011 286)",
+          "oklch(84% 0.006 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Action Blue (dark)",
+        "canonical": "#1a6fe6",
+        "tonalRamp": [
+          "oklch(15% 0.078 259)",
+          "oklch(26% 0.135 259)",
+          "oklch(38% 0.197 259)",
+          "oklch(49% 0.197 259)",
+          "oklch(61% 0.197 259)",
+          "oklch(72% 0.197 259)",
+          "oklch(84% 0.112 259)",
+          "oklch(95% 0.035 259)"
+        ]
+      },
+      "accent-hover-dark": {
+        "role": "primary",
+        "displayName": "Action Blue Hover (dark)",
+        "canonical": "#155cc0",
+        "tonalRamp": [
+          "oklch(15% 0.068 259)",
+          "oklch(26% 0.117 259)",
+          "oklch(38% 0.171 259)",
+          "oklch(49% 0.171 259)",
+          "oklch(61% 0.171 259)",
+          "oklch(72% 0.171 259)",
+          "oklch(84% 0.098 259)",
+          "oklch(95% 0.031 259)"
+        ]
+      },
+      "focus-dark": {
+        "role": "neutral",
+        "displayName": "Focus (dark)",
+        "canonical": "#b4b4bd",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(26% 0.009 286)",
+          "oklch(38% 0.013 286)",
+          "oklch(49% 0.013 286)",
+          "oklch(61% 0.013 286)",
+          "oklch(72% 0.013 286)",
+          "oklch(84% 0.007 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "record-dark": {
+        "role": "secondary",
+        "displayName": "Recording Red (dark)",
+        "canonical": "#cf3427",
+        "tonalRamp": [
+          "oklch(15% 0.076 29)",
+          "oklch(26% 0.132 29)",
+          "oklch(38% 0.194 29)",
+          "oklch(49% 0.194 29)",
+          "oklch(61% 0.194 29)",
+          "oklch(72% 0.194 29)",
+          "oklch(84% 0.111 29)",
+          "oklch(95% 0.035 29)"
+        ]
+      },
+      "record-hover-dark": {
+        "role": "secondary",
+        "displayName": "Recording Red Hover (dark)",
+        "canonical": "#b82b1f",
+        "tonalRamp": [
+          "oklch(15% 0.071 30)",
+          "oklch(26% 0.123 30)",
+          "oklch(38% 0.179 30)",
+          "oklch(49% 0.179 30)",
+          "oklch(61% 0.179 30)",
+          "oklch(72% 0.179 30)",
+          "oklch(84% 0.102 30)",
+          "oklch(95% 0.032 30)"
+        ]
+      },
+      "record-ink-dark": {
+        "role": "secondary",
+        "displayName": "Recording Ink (dark)",
+        "canonical": "#ff8f82",
+        "tonalRamp": [
+          "oklch(15% 0.054 28)",
+          "oklch(26% 0.094 28)",
+          "oklch(38% 0.138 28)",
+          "oklch(49% 0.138 28)",
+          "oklch(61% 0.138 28)",
+          "oklch(72% 0.138 28)",
+          "oklch(84% 0.079 28)",
+          "oklch(95% 0.025 28)"
+        ]
+      },
+      "mark-dark": {
+        "role": "tertiary",
+        "displayName": "Match Yellow (dark)",
+        "canonical": "#5e5020",
+        "tonalRamp": [
+          "oklch(15% 0.027 93)",
+          "oklch(26% 0.047 93)",
+          "oklch(38% 0.069 93)",
+          "oklch(49% 0.069 93)",
+          "oklch(61% 0.069 93)",
+          "oklch(72% 0.069 93)",
+          "oklch(84% 0.039 93)",
+          "oklch(95% 0.012 93)"
+        ]
+      },
+      "on-mark-dark": {
+        "role": "tertiary",
+        "displayName": "On Mark (dark)",
+        "canonical": "#fff8df",
+        "tonalRamp": [
+          "oklch(15% 0.013 94)",
+          "oklch(26% 0.023 94)",
+          "oklch(38% 0.033 94)",
+          "oklch(49% 0.033 94)",
+          "oklch(61% 0.033 94)",
+          "oklch(72% 0.033 94)",
+          "oklch(84% 0.019 94)",
+          "oklch(95% 0.006 94)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The first-run heading only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The live transcript heading, the name of the open file or meeting."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The default."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Names in results, button labels, the chosen filter."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, places, file kinds, help lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Source numbers. Nothing is smaller."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Answers, transcripts, passages and the search field, which is 17px on the home page. Answers stop at 68 characters a line."
+      },
+      "time": {
+        "displayName": "Time",
+        "purpose": "Transcript times and the running time."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-panel",
+        "value": "0 0 0 1px #0000001f, 0 24px 64px -8px #00000047, 0 6px 16px #0000001a",
+        "purpose": "The source panel when it covers the page in a narrow window."
+      },
+      {
+        "name": "glass-edge",
+        "value": "inset 0 1px 0 #ffffff, inset 0 0 0 1px #ffffff80, 0 0 0 1px #0000001f, 0 10px 28px -10px #0000003d",
+        "purpose": "The edge of floating controls."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": "background-color 120ms",
+        "purpose": "Buttons."
+      },
+      {
+        "name": "field",
+        "value": "180ms",
+        "purpose": "The search field moving between the middle and the top bar."
+      },
+      {
+        "name": "thumb",
+        "value": "transform 220ms cubic-bezier(0.3, 1.3, 0.5, 1)",
+        "purpose": "The filter thumb."
+      },
+      {
+        "name": "appear",
+        "value": "120ms ease-out",
+        "purpose": "The source panel fading in."
+      },
+      {
+        "name": "progress",
+        "value": "width 200ms linear",
+        "purpose": "Progress bars."
+      },
+      {
+        "name": "breathe",
+        "value": "1.6s ease-in-out infinite alternate",
+        "purpose": "The recording dot. Off when paused or with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "900px"
+      },
+      {
+        "name": "panel-overlays",
+        "value": "1179px"
+      },
+      {
+        "name": "narrow-panel",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The standard button.",
+      "html": "<button class=\"ds-btn\">Add files</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius-full); font: var(--body-strong); white-space: nowrap; transition: background-color 120ms; background: var(--fill); color: var(--ink); } .ds-btn:hover:not(:disabled) { background: var(--fill-strong); } .ds-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.5; }"
+    },
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The one action that moves a view forward.",
+      "html": "<button class=\"ds-btn-main\">Ask</button>",
+      "css": ".ds-btn-main { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius-full); font: var(--body-strong); white-space: nowrap; transition: background-color 120ms; background: var(--accent); color: var(--on-accent); } .ds-btn-main:hover:not(:disabled) { background: var(--accent-hover); } .ds-btn-main:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; } .ds-btn-main:disabled { opacity: 0.5; }"
+    },
+    {
+      "name": "Stop Button",
+      "kind": "button",
+      "refersTo": "button-stop",
+      "description": "Ends a recording. Nothing else is filled red.",
+      "html": "<button class=\"ds-btn-stop\">Stop and save</button>",
+      "css": ".ds-btn-stop { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius-full); font: var(--body-strong); white-space: nowrap; transition: background-color 120ms; background: var(--record); color: var(--on-record); } .ds-btn-stop:hover:not(:disabled) { background: var(--record-hover); } .ds-btn-stop:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; } .ds-btn-stop:disabled { opacity: 0.5; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field-home",
+      "description": "Search and questions share one field, in the middle of the home page.",
+      "html": "<form class=\"ds-search\"><input aria-label=\"Search or ask a question\" placeholder=\"Search or ask a question\"><button type=\"button\">Ask</button></form>",
+      "css": ".ds-search { display: flex; align-items: center; height: 64px; width: min(520px, 100%); padding: 0 12px 0 22px; border-radius: var(--radius-full); background: var(--glass); box-shadow: var(--glass-edge); -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8); } .ds-search:focus-within { box-shadow: var(--glass-edge), 0 0 0 1.5px var(--accent); } .ds-search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0; background: none; font: var(--reading); font-size: 17px; color: var(--ink); } .ds-search input::placeholder { color: var(--ink-muted); opacity: 1; } .ds-search button { height: 40px; padding: 0 24px; border: 0; border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font: var(--body-strong); font-size: 15px; } .ds-search button:hover { background: var(--accent-hover); }"
+    },
+    {
+      "name": "Pillbox",
+      "kind": "nav",
+      "refersTo": "pillbox",
+      "description": "One choice out of a few. Click, drag, swipe or use the arrow keys.",
+      "html": "<div class=\"ds-pill\" role=\"radiogroup\" aria-label=\"Show\"><span class=\"ds-on\" role=\"radio\" aria-checked=\"true\">All</span><span role=\"radio\" aria-checked=\"false\">Files</span><span role=\"radio\" aria-checked=\"false\">Meetings</span></div>",
+      "css": ".ds-pill { display: inline-grid; grid-template-columns: repeat(3, 114px); height: 40px; padding: 3px; border-radius: var(--radius-full); background: var(--glass); box-shadow: var(--glass-edge); -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8); } .ds-pill span { display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full); font: var(--body); color: var(--ink-muted); } .ds-pill .ds-on { background: var(--thumb); box-shadow: var(--thumb-edge); font: var(--body-strong); color: var(--ink); }"
+    },
+    {
+      "name": "Library Row",
+      "kind": "nav",
+      "refersTo": "library-row",
+      "description": "One file or meeting on the library page.",
+      "html": "<button class=\"ds-row\"><span>Pilot pricing call</span><small>Today 9:10 AM, 24 min</small></button>",
+      "css": ".ds-row { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 320px; padding: 8px 12px; border: 0; border-radius: var(--radius-md); background: none; font: var(--body); color: var(--ink); text-align: left; } .ds-row span { flex: 1; } .ds-row:hover { background: var(--fill); } .ds-row:active { background: var(--fill-strong); } .ds-row small { font: var(--meta); color: var(--ink-muted); } .ds-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Source Number",
+      "kind": "custom",
+      "refersTo": "source-number",
+      "description": "Follows the words it supports and opens the passage behind them.",
+      "html": "<p class=\"ds-claim\">The pilot stays at $18 per seat through March. <button class=\"ds-num\" aria-label=\"Source 1: Pilot pricing call\">1</button></p>",
+      "css": ".ds-claim { margin: 0; font: var(--reading); color: var(--ink); } .ds-num { min-width: 18px; height: 18px; padding: 0 4px; border: 0; border-radius: var(--radius-sm); font: var(--label); font-variant-numeric: tabular-nums; background: var(--fill); color: var(--ink); } .ds-num:hover { background: var(--accent); color: var(--on-accent); } .ds-num:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Marked Words",
+      "kind": "custom",
+      "refersTo": "marked-words",
+      "description": "Words that match a search or support an answer.",
+      "html": "<p class=\"ds-passage\">So are we moving the <mark class=\"ds-mark\">pilot</mark> price or not?</p>",
+      "css": ".ds-passage { margin: 0; font: var(--body); color: var(--ink-muted); } .ds-mark { margin: 0 -1px; padding: 1px; border-radius: var(--radius-sm); background: var(--mark); color: var(--on-mark); }"
+    },
+    {
+      "name": "Recording Bar",
+      "kind": "custom",
+      "refersTo": "recording-bar",
+      "description": "Floats over the bottom of the page whenever a recording is running.",
+      "html": "<div class=\"ds-bar\"><i class=\"ds-dot\"></i><strong>Weekly product sync</strong><span class=\"ds-time\">12:06</span></div>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 12px; height: 48px; min-width: 320px; padding: 0 16px; border-radius: var(--radius-full); background: var(--glass); box-shadow: var(--glass-edge); -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8); color: var(--ink); } .ds-bar strong { flex: 1; font: var(--body-strong); } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--record-ink); animation: ds-breathe 1.6s ease-in-out infinite alternate; } .ds-time { font: var(--time); font-variant-numeric: tabular-nums; color: var(--record-ink); } @keyframes ds-breathe { to { opacity: 0.35; } } @media (prefers-reduced-motion: reduce) { .ds-dot { animation: none; } }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Trouble in plain words, without colour.",
+      "html": "<p class=\"ds-notice\">The microphone is silent. Check that it is not muted.</p>",
+      "css": ".ds-notice { margin: 0; padding: 9px 12px; border-radius: var(--radius-md); background: var(--fill); color: var(--ink); font: var(--body); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One field, then the answer",
+    "overview": "hiddengems is a background tool: people open it, find something, and go back to what they were doing. The window opens on a single search field in the middle of an empty page. Everything else is one step away and stays out of sight until then.\n\nThe page is plain grey and uses the system font. Three things have colour. Blue is the next action. Soft yellow marks the words you searched for. Red means a meeting is being recorded.\n\nLight and dark follow the system until someone picks one on the library page. The product must not have a pale blue-grey shell with an icon rail.\n\nThis file describes the app window as it is built. A menu bar item, a global shortcut and a floating search panel are planned and do not exist yet.",
+    "keyCharacteristics": [
+      "Search first: one field, centred, focused when the window opens.",
+      "One job per page. The library is its own page, not a sidebar.",
+      "Controls are rounded glass that floats over the page. Content is flat.",
+      "Grey structure, and three colours with one meaning each.",
+      "The system font at Mac sizes. Nothing is bundled or downloaded.",
+      "A running recording is always in view."
+    ],
+    "rules": [
+      {
+        "name": "The Three Meanings Rule",
+        "body": "Blue means \"do this next\". Yellow means \"these are the words\". Red means \"recording now\". None is used for anything else: not errors, not deleting, not badges, not selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grey Selection Rule",
+        "body": "Selected and open things are a grey fill or a raised thumb. They do not take a hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Trouble Rule",
+        "body": "Errors and warnings are an alert icon and plain words on `fill`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Before Size Rule",
+        "body": "Weight and grey level make the hierarchy. Size changes are for reading, not for emphasis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Numbers Rule",
+        "body": "Times, counters and progress use tabular figures so they do not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, buttons and labels are in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass Is For Controls Rule",
+        "body": "Glass goes on the top bar buttons, the search field, the filter and the recording bar. Never on results, answers, rows, notices or the source panel.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Unless Covering Rule",
+        "body": "A surface gets a shadow only when it lies on top of other content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** mark the matching words wherever a passage is shown.",
+      "**Do** place a source number directly after the words it supports.",
+      "**Do** keep Stop and save in reach whenever a recording is running.",
+      "**Do** name what goes when deleting: \"Delete meeting\".",
+      "**Do** say what a recording hears. It hears this computer's microphone only.",
+      "**Do** check any new colour in both light and dark."
+    ],
+    "donts": [
+      "**Don't** use blue, yellow or red for anything but their one meaning.",
+      "**Don't** put anything on the home page that competes with the search field.",
+      "**Don't** put glass on content, or glass on glass.",
+      "**Don't** bundle a typeface.",
+      "**Don't** use an icon without words, except Close and Clear.",
+      "**Don't** call a transcript notes or a summary.",
+      "**Don't** give it a pale blue-grey shell with an icon rail."
+    ]
+  }
+}

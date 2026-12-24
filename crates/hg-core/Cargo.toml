@@ -1,0 +1,108 @@
+[package]
+name = "hiddengems-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "hiddengems domain types, shared contracts, config and store"
+
+[dependencies]
+async-trait.workspace = true
+directories.workspace = true
+encoding_rs.workspace = true
+futures-util.workspace = true
+html5ever.workspace = true
+# Image parsers (IDX-9): magic-byte sniffing + header-only metadata, no pixel decode.
+image.workspace = true
+markup5ever_rcdom.workspace = true
+# PDF text-layer extraction (IDX-10): per-page plain text, no native dylibs.
+pdf-extract.workspace = true
+# Visual-PDF page rendering (IDX-11, feature `ocr`): pdfium is loaded from a dynamic
+# library at RUNTIME (pre-generated bindings; nothing native at build/link time).
+pdfium-render = { version = "0.9", optional = true, default-features = false, features = [
+    "pdfium_latest",
+    "thread_safe",
+] }
+# Draws scanned PDF pages in Rust alone (feature `pdf-pages`).
+hayro = { version = "0.10", optional = true }
+# Part of it. Direct use only to read the size of a picture before unpacking it.
+hayro-jbig2 = { version = "0.5", optional = true, default-features = false, features = ["std"] }
+# The one ONNX Runtime environment of the process (feature `onnx`), shared by hg-providers
+# and hg-audio. All three pin the same version, or they would not share it.
+# Loaded, not linked in: with `ort`'s static library its protobuf and the one of SentencePiece
+# get mixed, and the program crashes when it opens a model.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "load-dynamic",
+], optional = true }
+regex.workspace = true
+# HF model downloads (models module, IDX-4) and, with IDX-5's API providers, their mocks.
+reqwest.workspace = true
+sentencepiece.workspace = true
+# default features off: no refinery.toml config layer is used, only the rusqlite driver.
+refinery = { version = "0.10", default-features = false, features = ["rusqlite-bundled"] }
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# content_hash of the indexed bytes (invariants 6/7).
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+# Changes one setting and leaves the comments in the file alone.
+toml_edit.workspace = true
+tracing.workspace = true
+wide.workspace = true
+# Ingest extras (IDX-12): every zip-based format (docx/xlsx/pptx/odt/ods/odp/epub)
+# goes through `zip` behind parse::zip_safe's bounded wrapper; quick-xml extracts
+# OOXML/ODF text, calamine reads xlsx sheets, mailparse unwraps eml, csv reads rows.
+# zip carries only deflate (stored + deflate entries are all real files use).
+zip.workspace = true
+quick-xml.workspace = true
+calamine.workspace = true
+mailparse.workspace = true
+csv.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+# Tests open the index file a second time to plant rows the store API cannot produce.
+rusqlite.workspace = true
+tempfile.workspace = true
+# `test-util`: `#[tokio::test(start_paused = true)]` drives the await-based cooldown
+# deterministically (paused auto-advance) in the throttler regression test.
+tokio = { workspace = true, features = ["test-util"] }
+
+[features]
+default = []
+# Visual-PDF render + OCR fallback (IDX-11). pdfium-render loads `libpdfium` at runtime
+# only, and OCR runs the `tesseract` CLI binary in a subprocess, so this feature adds
+# NO native build or link-time dependency: `cargo check --features ocr` needs nothing
+# installed, and both engines degrade to graceful skips when missing at runtime.
+ocr = ["dep:pdfium-render"]
+# Draws scanned PDF pages with nothing to install. `hiddengems` turns it on where the
+# operating system cannot do it, so everywhere but on macOS.
+pdf-pages = ["dep:hayro", "dep:hayro-jbig2"]
+# The shared ONNX Runtime environment. Turned on by the crates that run ONNX models; the
+# library itself is loaded at runtime.
+onnx = ["dep:ort"]
+# Has to be on wherever `parakeet-rs` is: see `onnx::session`.
+onnx-api-22 = ["onnx", "ort/api-22"]
+# Whether ONNX Runtime can use an NVIDIA card.
+cuda = ["onnx", "ort/cuda"]
+# The 3D document map (IDX-16): doc-level embeddings, deterministic PCA projection,
+# seeded k-means clusters and similarity edges in the map tables. Pure std
+# math (hand-rolled PCA/k-means; no linfa), so the feature adds no dependencies.
+docmap = []
+
+# The live pdfium/tesseract check compiles only under the `ocr` feature (IDX-11);
+# `#[ignore]` plus env vars keep it out of every default run.
+[[test]]
+name = "pdf_visual_live"
+required-features = ["ocr"]
+
+# The document-map acceptance suite runs under `docmap` (IDX-16); the store-side
+# round-trip tests it needs live there too.
+[[test]]
+name = "docmap"
+required-features = ["docmap"]

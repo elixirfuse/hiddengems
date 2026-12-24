@@ -1,0 +1,30 @@
+# About hiddengems
+
+hiddengems finds things in your own files. You ask in your own words, and it shows you the passage that fits, with the document it comes from. If a model for answers is installed, it also writes a short answer and says which documents that answer rests on.
+
+There are two ways to use it. The command is called `hgem` and runs on macOS, Linux and Windows. The desktop app runs on macOS. Both read the same index, so a folder that you add in one of them can be searched in the other.
+
+## What happens to a file
+
+1. **Read.** The text is taken out of the file. Your files are only read: hiddengems never changes, moves or copies them.
+2. **Cut.** Long text is cut into passages of up to 480 tokens. A token is a word or a piece of a word.
+3. **Measure.** A search model turns every passage into 768 numbers. Passages with a similar meaning get similar numbers, whatever words they use.
+4. **Store.** The passage and its numbers go into one SQLite file on your computer.
+
+When a file has not changed since the last time, all four steps are skipped. When it has changed, its old passages are replaced in one go, so a search never sees half of a document.
+
+## What it can read
+
+| Kind | Endings |
+|---|---|
+| Text | txt, md, rst, adoc, tex, json, html, xml |
+| Office | docx, pptx, xlsx, odt, odp, ods, rtf |
+| Books and mail | epub, eml, ics |
+| Tables and subtitles | csv, tsv, srt, vtt |
+| Pages and pictures | pdf, png, jpg, svg |
+
+A scanned page has no text of its own. It can still be found by what it shows, if you install the model for pictures.
+
+## How a search works
+
+Your question is measured in the same way as the passages. Then the numbers are compared, and the closest passages win. This finds the word "rent" when you ask what the flat costs, and it finds a German letter when you ask in

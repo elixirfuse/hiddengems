@@ -1,0 +1,4 @@
+Quarterly field notes
+Sensor 4 reported intermittent dropouts during the storm window.
+The replacement firmware build resolves the watchdog reset that
+site engineers observed on Tuesday.

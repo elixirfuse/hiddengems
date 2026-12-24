@@ -1,0 +1,121 @@
+[package]
+name = "hiddengems-providers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "hiddengems embedding and generation providers behind the hg-core traits"
+
+[dependencies]
+# Optional: with no feature enabled this crate is empty by design (spec 20 — "providers
+# is optional, default = none built; CLI enables features").
+hiddengems-core = { workspace = true, optional = true }
+async-trait = { workspace = true, optional = true }
+# Same version `ort` uses (0.17), for the session input tensors.
+ndarray = { version = "0.17", default-features = false, optional = true }
+# API embedders/generators + the retry policy (IDX-5) and SSE streaming (IDX-14).
+reqwest = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+# ONNX Runtime, loaded at runtime from a dylib (no link-time dependency): the model file
+# and `libonnxruntime` are user-provided / downloaded (IDX-4, 08).
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "load-dynamic",
+    "ndarray",
+], optional = true }
+# Deterministic offline embedder for `HG_EMBED_DUMMY` (IDX-8) and provider tests.
+sha2 = { version = "0.11", optional = true }
+# IDX-14: in-process GGUF generation (heavy native build: cmake; strictly opt-in).
+# Without `openmp`, whose library Windows and small Linux systems do not have. llama.cpp then uses
+# its own threads.
+llama-cpp-2 = { version = "0.1", optional = true, default-features = false, features = ["common"] }
+# IDX-14: RAM preflight before loading GGUF models (roadmap §1/§3).
+sysinfo = { version = "0.40", optional = true }
+# IDX-14: optional OS keyring secret lookup (env vars stay the primary source).
+keyring = { version = "4", optional = true }
+
+# Core ML is an Apple framework, and the converted model targets the Neural Engine, which
+# Intel Macs do not have.
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+block2 = { version = "0.6", optional = true }
+objc2 = { version = "0.6", optional = true }
+objc2-foundation = { version = "0.3", optional = true }
+objc2-core-ml = { version = "0.3", default-features = false, features = [
+    "std",
+    "block2",
+    "MLDictionaryFeatureProvider",
+    "MLFeatureProvider",
+    "MLFeatureValue",
+    "MLModel",
+    "MLModelConfiguration",
+    "MLModel_MLModelCompilation",
+    "MLMultiArray",
+], optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+# The mock-provider and wiremock (IDX-5/14) tests exercise the trait surface.
+async-trait.workspace = true
+hiddengems-core.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+wiremock.workspace = true
+
+[features]
+default = []
+# Providers land with their tasks; nothing is compiled until a feature is enabled.
+local-onnx = ["dep:hiddengems-core", "hiddengems-core/onnx", "dep:ort", "dep:ndarray", "dep:async-trait", "dep:tokio", "dep:tracing"]
+# Runs the same model on the Apple Neural Engine, with `local-onnx` as the fallback. Does
+# nothing on other platforms.
+local-coreml = ["local-onnx", "dep:sha2", "dep:block2", "dep:objc2", "dep:objc2-foundation", "dep:objc2-core-ml"]
+api-openai = ["dep:hiddengems-core", "dep:reqwest", "dep:serde_json", "dep:tokio", "dep:async-trait", "dep:tracing"]
+api-gemini = ["dep:hiddengems-core", "dep:reqwest", "dep:serde_json", "dep:tokio", "dep:async-trait", "dep:tracing"]
+api-ollama = ["dep:hiddengems-core", "dep:reqwest", "dep:serde_json", "dep:tokio", "dep:async-trait", "dep:tracing"]
+mock = ["dep:hiddengems-core", "dep:sha2", "dep:serde_json", "dep:tokio", "dep:async-trait", "dep:tracing"]
+# IDX-14. Opt-in only: `llama-cpp-2` compiles llama.cpp through cmake (plus the Metal
+# toolchain path on macOS); default and `--no-default-features` builds never touch it.
+local-llama = [
+    "dep:hiddengems-core",
+    "dep:serde_json",
+    "dep:tokio",
+    "dep:async-trait",
+    "dep:tracing",
+    "dep:llama-cpp-2",
+    "dep:sysinfo",
+]
+# Answers on graphics cards from NVIDIA, AMD and Intel. Needs the Vulkan SDK to build. Alone it
+# makes a program that only starts where a Vulkan driver is installed.
+vulkan = ["local-llama", "llama-cpp-2/vulkan"]
+# llama.cpp as libraries that are chosen when the program starts and have to lie beside it, as
+# `scripts/pack-cli.sh` puts them. For programs that are given to others.
+llama-modules = ["local-llama", "llama-cpp-2/dynamic-backends"]
+keyring = ["dep:keyring"]
+
+[[test]]
+name = "local_onnx"
+required-features = ["local-onnx"]
+
+[[test]]
+name = "local_coreml"
+required-features = ["local-coreml"]
+
+[[test]]
+name = "embed_api"
+required-features = ["api-openai", "api-gemini", "api-ollama"]
+
+[[test]]
+name = "gen_api"
+required-features = ["api-openai", "api-gemini"]
+
+[[test]]
+name = "gen_stream_completion"
+required-features = ["api-openai", "api-gemini"]
+
+[[test]]
+name = "chain_failover"
+required-features = ["mock"]
+
+[[test]]
+name = "chain_retry"
+required-features = ["api-openai"]

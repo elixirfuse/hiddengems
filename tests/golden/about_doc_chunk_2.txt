@@ -1,0 +1,3 @@
+ without text. If it is there, ask for a word that you know is in it.
+
+**Can an answer be wrong?** Yes. A model can misread a passage. Every answer names its sources, so open the passage before you rely on it.

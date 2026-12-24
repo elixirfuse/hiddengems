@@ -1,0 +1,35 @@
+# Rust build output
+/target
+# scripts/pack-cli.sh
+/dist
+
+# downloaded models and local index databases
+/models
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite*
+*.onnx*
+*.gguf
+
+# secrets / local configuration
+.env
+.env.*
+
+# macOS
+.DS_Store
+._*
+
+# agent tooling state
+/.zcode
+
+# RE docs + evidence live in their own repository
+/scratch
+
+# Desktop app
+/src-tauri/target
+/src-tauri/gen
+/src-tauri/onnxruntime
+/ui/node_modules
+/ui/dist

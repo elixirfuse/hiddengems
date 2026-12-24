@@ -1,0 +1,101 @@
+[package]
+name = "hiddengems"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Search your own files by meaning and ask questions about them, on your computer"
+readme = "../../README.md"
+keywords = ["search", "rag", "embeddings", "local-first", "cli"]
+categories = ["command-line-utilities", "text-processing"]
+
+[lib]
+name = "hg_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hgem"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+# Audio track (AUD-0, feature `audio`): capture/VAD/ASR crate, opt-in like ocr.
+hiddengems-audio = { workspace = true, optional = true }
+# The library that `ingest`, `search` and `ask` print the results of. It also picks the
+# provider features.
+hiddengems.workspace = true
+hiddengems-core.workspace = true
+# `hgem models download --pirateface` only: BitTorrent peers, then the site's web copy.
+async-trait = { workspace = true, optional = true }
+pirateface-rs = { version = "0.5", default-features = false, features = ["torrent"], optional = true }
+# IDX-19 `serve` only: the index over gRPC (see src/serve/). The
+# generated messages use prost; the generated service uses tonic-prost's codec, and
+# tonic-prost-build drives protoc from build.rs (activated together with the feature).
+prost = { workspace = true, optional = true }
+tonic = { workspace = true, optional = true }
+tonic-prost = { workspace = true, optional = true }
+# UDS/TCP listener streams for the tonic server (serve only).
+tokio-stream = { workspace = true, optional = true }
+serde_json.workspace = true
+# `net`: the serve listener + connection IO; `signal`: the Ctrl-C graceful shutdown; both
+# for `serve`, and `signal` for `record`. `sync`: the channels of `ask` and `pirateface`. Additive and cheap.
+tokio = { workspace = true, features = ["net", "signal", "sync"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[build-dependencies]
+tonic-prost-build = { workspace = true, optional = true }
+
+[dev-dependencies]
+hiddengems-providers.workspace = true
+tempfile.workspace = true
+# The mixed-model map test plants a foreign-space chunk behind the store's back
+# (the write path refuses it; the same planting pattern the core hardening tests use).
+rusqlite.workspace = true
+# The ask top-k acceptance drives the real binary against a mock OpenAI API (review
+# finding 1), the same wiremock stack the provider tests use.
+wiremock.workspace = true
+# The ingest-extras CLI test builds its docx fixture with the same zip writer the
+# core tests use (fixtures are generated, never committed).
+zip.workspace = true
+# The serve acceptance test drives the tonic client against the in-process server.
+tokio-stream = { workspace = true, features = ["net"] }
+
+[features]
+default = ["local-llama", "local-coreml"]
+# IDX-14: llama.cpp in the process, for answers without any server. Needs cmake and libclang to
+# build, so it can be left out with `--no-default-features`.
+local-llama = ["hiddengems/local-llama"]
+# Search on the Neural Engine of a Mac, once `hgem setup` has prepared it. Nothing elsewhere.
+local-coreml = ["hiddengems/local-coreml"]
+# Answers on graphics cards from NVIDIA, AMD and Intel. Needs the Vulkan SDK to build.
+vulkan = ["local-llama", "hiddengems/vulkan"]
+# For the releases, see scripts/pack-cli.sh.
+llama-modules = ["local-llama", "hiddengems/llama-modules"]
+# The OS keyring secret fallback.
+keyring = ["hiddengems/keyring"]
+# IDX-11: the visual-PDF render + OCR path (pdfium/tesseract load at runtime; nothing native at
+# build time).
+ocr = ["hiddengems/ocr"]
+# AUD-10: `hgem record` and `hgem speakers`. (Spec 20's "core exposes feature `audio`" would
+# cycle the dependency graph, because `hg-audio` depends on `hg-core`.)
+audio = ["dep:hiddengems-audio", "hiddengems/record"]
+# `hgem record` on an NVIDIA card. HG_ORT_DYLIB has to name a GPU build of ONNX Runtime.
+cuda = ["audio", "hiddengems/cuda"]
+# A second download source for the pinned models. Opt-in: it brings a BitTorrent client.
+pirateface = ["dep:pirateface-rs", "dep:async-trait"]
+# IDX-16: `hgem map` (3D document map) over the core map module (pure std math).
+docmap = ["hiddengems-core/docmap"]
+# IDX-19: `hgem serve` (the index over gRPC, contract in
+# proto/hiddengems.proto). Pulls tonic/prost (runtime), tonic-prost (generated codec) and
+# tonic-prost-build (build.rs, protoc); no gRPC code in hg-core.
+serve = ["dep:prost", "dep:tonic", "dep:tonic-prost", "dep:tonic-prost-build", "dep:tokio-stream"]
+
+[[test]]
+name = "map_cli"
+required-features = ["docmap"]
+
+[[test]]
+name = "serve_cli"
+required-features = ["serve"]

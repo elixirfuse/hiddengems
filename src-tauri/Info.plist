@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>hiddengems reads the documents in folders you add, so that you can search them. They stay where they are.</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>hiddengems reads the documents in folders you add, so that you can search them. They stay where they are.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>hiddengems reads the documents in folders you add, so that you can search them. They stay where they are.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>hiddengems reads the documents in folders you add, so that you can search them. They stay where they are.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>hiddengems reads the documents in folders you add, so that you can search them. They stay where they are.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>hiddengems records meetings when you press Record and turns them into text on this Mac.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>hiddengems records the other people on a call when you press Record and turns them into text on this Mac.</string>
+</dict>
+</plist>

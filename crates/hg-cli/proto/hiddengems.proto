@@ -1,0 +1,186 @@
+// What `hgem serve` offers to other programs: the documents of one index, its search, and the
+// search model by itself.
+//
+// Failures are gRPC status codes, never fields of a response:
+//   INVALID_ARGUMENT     the request cannot work as it is, for example a vector of another model
+//   NOT_FOUND            there is no document with this id
+//   ALREADY_EXISTS       the document_id belongs to another user_id
+//   FAILED_PRECONDITION  the server lacks something: a model, the tokenizer or a valid key
+//   UNAVAILABLE          the server of the search model did not answer, so a later try can work
+//   UNKNOWN              PutDocument could not read or embed this document, and changed nothing
+//   INTERNAL             everything else
+//
+// A user_id keeps the documents of several users of one index apart. A request that names one
+// reaches only the documents added with it, a request without it reaches all. It is no access
+// control: the server does not check who is asking. What `hgem ingest` adds belongs to "local_user".
+//
+// Within v1, fields and methods are only added. Numbers are never used again.
+syntax = "proto3";
+package hiddengems.v1;
+
+service HiddenGems {
+  // Answers when the server is up, and says what it can do.
+  rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);
+
+  // Adds a document, or replaces the one with the same id.
+  rpc PutDocument(PutDocumentRequest) returns (PutDocumentResponse);
+  // Removes a document from the index. A file that it was read from stays.
+  rpc DeleteDocument(DeleteDocumentRequest) returns (DeleteDocumentResponse);
+  // Finds passages, best first.
+  rpc Search(SearchRequest) returns (SearchResponse);
+
+  // The vector of a text.
+  rpc EmbedText(EmbedTextRequest) returns (EmbedTextResponse);
+  // The vector of a picture. Needs a model that sees, see GetServerInfoResponse.
+  rpc EmbedImage(EmbedImageRequest) returns (EmbedImageResponse);
+
+  // The next three work on text as the search model reads it. Tokenize and TruncateText need its
+  // tokenizer, see GetServerInfoResponse.
+  rpc Tokenize(TokenizeRequest) returns (TokenizeResponse);
+  // Cuts a text into passages, as PutDocument does.
+  rpc SplitText(SplitTextRequest) returns (SplitTextResponse);
+  // Keeps the beginning of a text.
+  rpc TruncateText(TruncateTextRequest) returns (TruncateTextResponse);
+}
+
+// A vector of length 1, and the model it belongs to. Vectors of two models cannot be compared.
+message Embedding {
+  // "<provider>/<model>@<dimensions>", such as "local/embeddinggemma-2@768".
+  string model = 1;
+  repeated float values = 2;
+}
+
+// How to cut a text into passages. What is not set comes from the settings of the server.
+message Chunking {
+  // The longest passage, in tokens. Without a tokenizer it counts characters.
+  optional uint32 max_tokens = 1;
+  // How much of a passage the next one repeats. Must be smaller than max_tokens.
+  optional uint32 overlap_tokens = 2;
+}
+
+message GetServerInfoRequest {}
+message GetServerInfoResponse {
+  // The version of hgem.
+  string version = 1;
+  // The search model, as in Embedding.model.
+  string model = 2;
+  // Whether EmbedImage works.
+  bool embeds_images = 3;
+  // Whether Tokenize and TruncateText work.
+  bool has_tokenizer = 4;
+}
+
+message PutDocumentRequest {
+  // Empty: the server makes one from the content, so the same content gets the same id.
+  string document_id = 1;
+  string title = 2;
+  string text = 3;
+  // A picture, with `text` as its caption.
+  bytes image = 4;
+  // Of the picture if there is one, else of the text. Search returns it.
+  string mime_type = 5;
+  Chunking chunking = 6;
+  // Whose document it is.
+  string user_id = 7;
+}
+message PutDocumentResponse {
+  enum Outcome {
+    OUTCOME_UNSPECIFIED = 0;
+    OUTCOME_INDEXED = 1;
+    // The index had this content already.
+    OUTCOME_UNCHANGED = 2;
+    // Stored, but there is nothing in it that search could find.
+    OUTCOME_NOT_SEARCHABLE = 3;
+  }
+  string document_id = 1;
+  Outcome outcome = 2;
+  // Passages written by this call.
+  uint32 passages = 3;
+}
+
+message DeleteDocumentRequest {
+  string document_id = 1;
+  // Not empty: only if the document is theirs, else NOT_FOUND.
+  string user_id = 2;
+}
+message DeleteDocumentResponse {}
+
+message SearchRequest {
+  oneof query {
+    // Searches by meaning, and by the words themselves.
+    string text = 1;
+    // Searches by meaning only, with a vector from EmbedText or EmbedImage. Its model must be the
+    // one of the index.
+    Embedding embedding = 2;
+  }
+  // `text` is a question to answer, not something to look for. Local models read it differently.
+  bool is_question = 3;
+  // The most hits to return. 0: as in the settings of the server.
+  uint32 limit = 4;
+  // From -1 to 1. Not set: as in the settings of the server.
+  optional float min_score = 5;
+  // Search only in these documents. Empty: in all.
+  repeated string document_ids = 6;
+  // Not empty: only in the documents of this user.
+  string user_id = 7;
+}
+message SearchResponse {
+  message Hit {
+    string document_id = 1;
+    string text = 2;
+    // How close the meaning is. With a text query, hits that share its words can come before
+    // hits with a higher score.
+    float score = 3;
+    string mime_type = 4;
+  }
+  repeated Hit hits = 1;
+}
+
+message EmbedTextRequest {
+  enum Purpose {
+    // The same as PURPOSE_PASSAGE.
+    PURPOSE_UNSPECIFIED = 0;
+    // Text to be found.
+    PURPOSE_PASSAGE = 1;
+    // Something to look for.
+    PURPOSE_SEARCH = 2;
+    // A question to answer.
+    PURPOSE_QUESTION = 3;
+  }
+  string text = 1;
+  // Local models read a passage and a question differently.
+  Purpose purpose = 2;
+  // A shorter vector than the model makes. 0: all of it. A shorter one cannot search this index.
+  uint32 dimensions = 3;
+}
+message EmbedTextResponse {
+  Embedding embedding = 1;
+  // How long the text is. Not set without a tokenizer.
+  optional uint32 tokens = 2;
+}
+
+message EmbedImageRequest {
+  // At most 50 MB.
+  bytes image = 1;
+  // Text that belongs to the picture, at most 64 KB. Can be empty.
+  string caption = 2;
+  // As in EmbedTextRequest.
+  uint32 dimensions = 3;
+}
+message EmbedImageResponse { Embedding embedding = 1; }
+
+message TokenizeRequest { string text = 1; }
+message TokenizeResponse { repeated uint32 tokens = 1; }
+
+message SplitTextRequest {
+  string text = 1;
+  Chunking chunking = 2;
+}
+message SplitTextResponse { repeated string passages = 1; }
+
+message TruncateTextRequest {
+  string text = 1;
+  // At least 1.
+  uint32 max_tokens = 2;
+}
+message TruncateTextResponse { string text = 1; }

@@ -1,0 +1,18 @@
+# Check out with LF on every OS, whatever the runner's or developer's core.autocrlf is.
+# Keeps `cargo fmt --check` stable on Windows and byte-exact fixtures in tests/golden
+# intact (the chunking tests depend on exact character counts).
+* text=auto eol=lf
+
+# Binary fixtures: LF normalization must never touch these.
+tests/golden/tokenizer.model binary
+tests/golden/*.bin binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wav binary
+*.docx binary
+*.zip binary
+*.db binary
+*.onnx binary
+*.gguf binary

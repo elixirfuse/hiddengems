@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # release.yml runs these checks before it publishes.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Nobody opens a debugger here, and debug information filled the disk of the Linux runner.
+  CARGO_PROFILE_DEV_DEBUG: 0
+  # Every provider feature that needs nothing installed, spelled out: `--all-features` would
+  # also ask for the Vulkan SDK. `local-llama` comes with the default features of `hiddengems`.
+  PROVIDER_FEATURES: hiddengems-providers/local-onnx,hiddengems-providers/api-openai,hiddengems-providers/api-gemini,hiddengems-providers/api-ollama,hiddengems-providers/mock,hiddengems-providers/keyring
+  PROVIDER_FEATURES_PLAIN: local-onnx,api-openai,api-gemini,api-ollama,mock,keyring
+
+jobs:
+  build-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS-aarch64
+            os: macos-15
+          - name: Linux-x86_64
+            os: ubuntu-24.04
+          - name: Windows-x86_64
+            os: windows-2022
+    steps:
+      # rust-toolchain.toml at the repo root selects the pinned toolchain and installs
+      # rustfmt and clippy on the first cargo invocation.
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      # llama.cpp is built once for each set of features, which needs more than the 14 GB that
+      # are promised. Nothing here uses these two.
+      - name: Free disk space
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet && df -h /
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Point bindgen at the macOS SDK
+        if: runner.os == 'macOS'
+        run: echo "SDKROOT=$(xcrun --show-sdk-path)" >> "$GITHUB_ENV"
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Clippy (all provider features)
+        # `${{ env.* }}` expands before any shell runs, so the feature list reaches
+        # PowerShell on Windows too (review finding 10: `$VAR` is bash/zsh syntax and
+        # the Windows steps silently enabled nothing).
+        run: cargo clippy --workspace --all-targets --features "${{ env.PROVIDER_FEATURES }}" -- -D warnings
+
+      - name: Check (no default features)
+        run: cargo check --workspace --no-default-features
+
+      - name: Build
+        run: cargo build --workspace
+
+      # All failures at once: a run takes most of an hour.
+      - name: Test
+        run: cargo test --workspace --no-fail-fast
+
+      # IDX-20: each system reports changed files in its own way.
+      - name: Test (watch feature)
+        run: cargo test -p hiddengems-engine --features watch
+
+      - name: Test (providers, no default features)
+        run: cargo test -p hiddengems-providers --no-default-features
+
+      - name: Test (providers, all non-native features)
+        run: cargo test -p hiddengems-providers --features "${{ env.PROVIDER_FEATURES_PLAIN }}"
+
+      # IDX-11's visual-PDF path is opt-in but adds NO native build or link-time
+      # dependency (pdfium/tesseract load at runtime), so unlike `local-llama` it is
+      # checked on every OS without any native setup.
+      - name: Check (ocr feature)
+        run: cargo check -p hiddengems --features ocr
+
+      # AUD-0 (track 22): the audio crate's no-feature build is pure logic (no native
+      # audio libs), so it is checked everywhere. The `audio` feature compiles cpal
+      # (CoreAudio/WASAPI ship with macOS/Windows; the Linux ALSA backend needs the
+      # distro headers, installed below) and ort stays runtime-loaded. Tests are
+      # device-free (SyntheticCapture + fake VAD), so the audio unit suite runs
+      # inside the plain workspace `Test` step.
+      - name: Install ALSA headers (audio feature, Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+
+      - name: Check (audio crate, no features)
+        run: cargo check -p hiddengems-audio
+
+      - name: Check (audio feature)
+        run: cargo check -p hiddengems --features audio
+
+      - name: Check (audio crate, asr-external)
+        run: cargo check -p hiddengems-audio --features asr-external
+
+  # Features of `hgem` that behave the same on every system, so one is enough.
+  optional:
+    name: map and serve
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - name: Clippy
+        run: cargo clippy -p hiddengems --all-targets --features docmap,serve -- -D warnings
+      - name: Test (map)
+        run: cargo test -p hiddengems-core --features docmap --test docmap
+      - name: Test (commands)
+        run: cargo test -p hiddengems --features docmap,serve --test map_cli --test serve_cli
+
+  # The app is only built for macOS. It has a Cargo workspace of its own, which reads the built
+  # interface.
+  app:
+    name: Desktop app
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri
+      - name: Interface
+        working-directory: ui
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run build
+      - name: Point bindgen at the macOS SDK
+        run: echo "SDKROOT=$(xcrun --show-sdk-path)" >> "$GITHUB_ENV"
+      # From inside src-tauri, for its .cargo/config.toml.
+      - name: Format
+        working-directory: src-tauri
+        run: cargo fmt --check
+      - name: Clippy
+        working-directory: src-tauri
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Test
+        working-directory: src-tauri
+        run: cargo test --locked

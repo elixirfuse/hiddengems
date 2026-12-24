@@ -1,0 +1,129 @@
+[package]
+name = "hiddengems-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "hiddengems audio capture, transcription and insights (track 22)"
+
+[dependencies]
+# hg-audio depends on hg-core only (never reverse; AGENTS.md dependency direction).
+hiddengems-core.workspace = true
+async-trait.workspace = true
+# WAV fixtures / debug dumps, and the in-memory WAV the external ASR client uploads.
+hound.workspace = true
+# Device-rate -> 16 kHz mono resampling (AUD-1). Pure Rust; rubato re-exports the
+# `audioadapter` traits and ready-made buffer adapters it needs.
+rubato.workspace = true
+# `rt-multi-thread`+`macros` for the async session driver; `time` arrives with the
+# A2 session manager (inherited from the workspace tokio feature set).
+tokio.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+# JSON kv values (the AUD-6 savings ledger) and the external-ASR response body.
+serde_json.workspace = true
+serde.workspace = true
+
+# Microphone and system sound (AUD-1, feature `capture`): CoreAudio on macOS and WASAPI on
+# Windows ship with the OS; the Linux ALSA backend needs the distro's libasound2-dev
+# headers to BUILD, so this stays opt-in and default builds never link native audio.
+cpal = { workspace = true, optional = true }
+# Silero VAD v5 (AUD-2, feature `vad`): same pinned onnxruntime as hg-providers with
+# load-dynamic — the dylib is discovered at runtime, nothing is linked at build time.
+# The exact pin keeps the two crates on one shared `ort` instance.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "load-dynamic",
+    "ndarray",
+], optional = true }
+# Session input tensors for the VAD (0.17 is the version ort 2.0-rc.15 uses).
+ndarray = { version = "0.17", default-features = false, optional = true }
+# Parakeet speech recognition (AUD-3) and Nemotron speaker turns (AUD-4). Pinned: it is young and changes often, and it must
+# use the same `ort` as above.
+parakeet-rs = { version = "=0.5.0", default-features = false, features = [
+    "load-dynamic",
+], optional = true }
+# whisper.cpp ASR (AUD-3, feature `asr-whisper`): pulls the whisper.cpp native build
+# (cmake/clang) — strictly opt-in, never a default or CI-default gate.
+whisper-rs = { workspace = true, optional = true }
+# OpenAI-compatible external transcription (AUD-3, feature `asr-external`); `multipart`
+# is additive to the workspace rustls feature set.
+reqwest = { workspace = true, features = ["multipart"], optional = true }
+
+# The process tap behind system sound (AUD-1). cpal already builds all of these.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6", optional = true }
+objc2-core-audio = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "AudioHardware",
+    "objc2",
+    "objc2-core-audio-types",
+    "objc2-foundation",
+], optional = true }
+objc2-core-audio-types = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "CoreAudioBaseTypes",
+], optional = true }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "CFDictionary",
+], optional = true }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "NSArray",
+    "NSDictionary",
+    "NSObject",
+    "NSString",
+    "NSUUID",
+    "NSValue",
+], optional = true }
+
+# Monitor sources, for system sound. A pure Rust client: nothing more to install or link.
+[target.'cfg(target_os = "linux")'.dependencies]
+cpal = { workspace = true, features = ["pulseaudio"], optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+# The external-ASR wire-shape tests (feature `asr-external`) mock the endpoint with
+# the same wiremock stack the provider tests use.
+async-trait.workspace = true
+wiremock.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[features]
+default = []
+# With no feature the crate is the pure-logic core: the capture contract, the
+# deterministic SyntheticCapture, the segmenter state machine, the VAD/ASR seams
+# and WAV I/O — all testable without hardware or models.
+# Microphone and system sound.
+capture = [
+    "dep:cpal",
+    "dep:objc2",
+    "dep:objc2-core-audio",
+    "dep:objc2-core-audio-types",
+    "dep:objc2-core-foundation",
+    "dep:objc2-foundation",
+]
+# Silero VAD v5 via ort (runtime-loaded onnxruntime dylib).
+vad = ["dep:ort", "dep:ndarray", "hiddengems-core/onnx"]
+# The live-audio umbrella the hg-cli `audio` feature pulls: real capture + VAD.
+audio = ["capture", "vad"]
+# Parakeet on the shared ONNX Runtime.
+asr-parakeet = ["dep:parakeet-rs", "dep:ort", "hiddengems-core/onnx-api-22"]
+# Who spoke, after a meeting: the turns and the fingerprints of voices.
+speakers = [
+    "dep:parakeet-rs",
+    "parakeet-rs/sortformer",
+    "dep:ort",
+    "dep:ndarray",
+    "hiddengems-core/onnx-api-22",
+]
+# Parakeet and the speaker model on an NVIDIA card. Needs a GPU build of ONNX Runtime.
+cuda = ["parakeet-rs?/cuda", "hiddengems-core/cuda"]
+# Local whisper.cpp ASR (heavy native build; opt-in only, like `local-llama`).
+asr-whisper = ["dep:whisper-rs"]
+# OpenAI-compatible HTTP transcription endpoint.
+asr-external = ["dep:reqwest"]
+# ECAPA-TDNN speaker embeddings (AUD-4, feature `diar-ecapa`): the same pinned
+# onnxruntime as the VAD (one shared `ort` instance), strictly opt-in; without it
+# diarization degrades to channel-only speaker labels.
+diar-ecapa = ["dep:ort", "dep:ndarray", "hiddengems-core/onnx"]

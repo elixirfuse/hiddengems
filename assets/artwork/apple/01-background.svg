@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1280 1280">
+  <title>Hidden Gems</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#10054d"/><stop offset=".38" stop-color="#120351"/><stop offset="1" stop-color="#290b84"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#7394fb"/><stop offset=".8" stop-color="#435afb"/><stop offset="1" stop-color="#4059fb"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="1" y2=".5">
+      <stop stop-color="#ecfbff"/><stop offset="1" stop-color="#dffcf9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="1280" fill="url(#night)"/>
+  </svg>

@@ -1,0 +1,4 @@
+# Read by the CMake builds of llama.cpp and whisper.cpp; see the file for why. Cargo does
+# not rebuild whisper.cpp when this changes: run `cargo clean -p whisper-rs-sys` after.
+[env]
+CMAKE_PROJECT_INCLUDE = { value = "native/whisper-own-ggml.cmake", relative = true }
